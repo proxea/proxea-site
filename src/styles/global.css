@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #060a09;
+  --foreground: #fafaf9;
+  --card: #0c1210;
+  --card-foreground: #fafaf9;
+  --popover: #0c1210;
+  --popover-foreground: #fafaf9;
+  --primary: #10b981;
+  --primary-foreground: #04110c;
+  --secondary: #122019;
+  --secondary-foreground: #fafaf9;
+  --muted: #122019;
+  --muted-foreground: #8fa89c;
+  --accent: #34d399;
+  --accent-foreground: #04110c;
+  --destructive: #f87171;
+  --border: rgba(16, 185, 129, 0.14);
+  --input: rgba(16, 185, 129, 0.18);
+  --ring: #34d399;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius-lg: var(--radius);
+}
+
+/* MagicBento â€” superficie esmeralda (override del pÃºrpura por defecto) */
+.magic-bento {
+  --mb-surface: linear-gradient(180deg, #101a16 0%, #0b120e 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* feed de actividad del panel — cascada slide+fade, a prueba de fallos */
+@keyframes px-feed-in {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+.px-feed-item {
+  animation: px-feed-in .45s cubic-bezier(.22, 1, .36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .px-feed-item { animation: none; }
+}

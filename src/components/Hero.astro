@@ -1,0 +1,53 @@
+---
+import Aurora from './Aurora';
+import SplitText from './SplitText';
+import DecryptedText from './DecryptedText';
+import StarBorder from './StarBorder';
+---
+
+<header class="relative overflow-hidden">
+  <div class="absolute inset-0">
+    <Aurora
+      client:load
+      colorStops={['#022c22', '#10b981', '#065f46']}
+      amplitude={1.1}
+      blend={0.55}
+      speed={0.55}
+      opacity={0.5}
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-background/55 via-background/30 to-background"></div>
+  </div>
+
+  <div class="relative mx-auto max-w-6xl px-6 pb-32 pt-28 text-center">
+    <div class="mb-8 inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-accent">
+      <DecryptedText client:visible text="WAF · ANTI-BOT · ANTI-DDOS" animateOn="view" speed={40} />
+    </div>
+
+    <SplitText
+      client:load
+      tag="h1"
+      text="Todo lo que aprendimos defendiendo el borde — tuyo por defecto"
+      className="mx-auto max-w-4xl font-display text-5xl font-bold leading-[1.02] tracking-[-0.035em] md:text-7xl"
+      splitType="words"
+      delay={35}
+      duration={0.7}
+      from={{ opacity: 0, y: 26 }}
+      to={{ opacity: 1, y: 0 }}
+      textAlign="center"
+    />
+
+    <p class="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+      Un solo edge defensivo para tus APIs y paneles. Filtra, puntúa y banea
+      bots antes de que lleguen a tu backend — sin administrar infraestructura.
+    </p>
+
+    <div class="mt-11 flex flex-wrap items-center justify-center gap-4">
+      <StarBorder client:visible color="#34d399" speed={4} thickness={2} radius={999} theme="dark">
+        <a href="#cta" class="px-4 py-1 font-semibold text-foreground">Start defending for free</a>
+      </StarBorder>
+      <a href="#pipeline" class="rounded-full border border-foreground/20 px-7 py-3 font-semibold transition hover:-translate-y-0.5 hover:border-foreground/60">
+        Ver el pipeline ↗
+      </a>
+    </div>
+  </div>
+</header>

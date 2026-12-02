@@ -1,0 +1,28 @@
+---
+import CountUp from './CountUp';
+
+const stats = [
+  { value: 1, prefix: '~', suffix: 'ms', label: 'latencia de decisión por request', decimals: 0 },
+  { value: 100, prefix: '0–', suffix: '', label: 'score Sentinel adaptativo por IP', decimals: 0 },
+  { value: null, fixed: 'L4', label: 'ban real en nftables, no solo HTTP' },
+  { value: 8, prefix: '', suffix: '/8', label: 'probes e2e verificados en vivo', decimals: 0 },
+];
+---
+
+<div class="border-y border-border bg-card/60">
+  <div class="mx-auto grid max-w-6xl grid-cols-2 gap-px lg:grid-cols-4">
+    {stats.map((s) => (
+      <div class="bg-card px-8 py-9">
+        <b class="block font-display text-3xl font-bold tracking-tight text-accent md:text-4xl">
+          {s.fixed ?? (
+            <>
+              {s.prefix}
+              <CountUp client:visible to={s.value!} suffix={s.suffix} trigger="view" duration={1.4} />
+            </>
+          )}
+        </b>
+        <span class="mt-1 block text-sm text-muted-foreground">{s.label}</span>
+      </div>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/site/Nav.astro';
+import Footer from '../../components/site/Footer.astro';
+import { getDocs } from '../../lib/docs';
+
+export function getStaticPaths() {
+  return getDocs().map((d) => ({ params: { slug: d.slug }, props: { doc: d } }));
+}
+
+const { doc } = Astro.props;
+---
+
+<Base title={`PROXEA — ${doc.title}`}>
+  <Nav />
+  <main class="mx-auto max-w-3xl px-6 py-16">
+    <a href="/docs" class="font-mono text-xs text-muted-foreground transition hover:text-accent">← docs</a>
+    <article class="prose-doc mt-8">
+      <Fragment set:html={doc.html} />
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<style is:global>
+  .prose-doc { color: var(--muted-foreground); line-height: 1.75; font-size: 15.5px; }
+  .prose-doc h1 { font-family: var(--font-display); font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; color: var(--foreground); margin: 0 0 1.5rem; }
+  .prose-doc h2 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; color: var(--foreground); margin: 2.2rem 0 0.8rem; }
+  .prose-doc h3 { font-size: 1.15rem; font-weight: 650; color: var(--foreground); margin: 1.8rem 0 0.6rem; }
+  .prose-doc p { margin: 0.9rem 0; }
+  .prose-doc a { color: var(--accent); }
+  .prose-doc ul, .prose-doc ol { margin: 0.9rem 0 0.9rem 1.4rem; display: grid; gap: 0.35rem; }
+  .prose-doc ul { list-style: none; }
+  .prose-doc ul li::before { content: '▸'; color: var(--accent); margin-right: 0.6rem; }
+  .prose-doc ol { list-style: decimal; }
+  .prose-doc code { font-family: var(--font-mono); font-size: 0.86em; background: rgba(52,211,153,.09); color: var(--accent); padding: 0.15em 0.4em; border-radius: 6px; }
+  .prose-doc pre { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.25rem; overflow-x: auto; margin: 1.2rem 0; }
+  .prose-doc pre code { background: none; padding: 0; color: var(--foreground); }
+  .prose-doc table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.95em; }
+  .prose-doc th, .prose-doc td { border: 1px solid var(--border); padding: 0.5rem 0.8rem; text-align: left; }
+  .prose-doc th { background: var(--card); color: var(--foreground); }
+  .prose-doc blockquote { border-left: 3px solid var(--primary); padding-left: 1rem; color: var(--muted-foreground); margin: 1.2rem 0; }
+  .prose-doc hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+</style>

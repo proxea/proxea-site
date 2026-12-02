@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/site/Nav.astro';
+import Footer from '../../components/site/Footer.astro';
+import { getDocs } from '../../lib/docs';
+
+const docs = getDocs();
+---
+
+<Base title="PROXEA — Docs">
+  <Nav />
+  <main class="mx-auto max-w-4xl px-6 py-20">
+    <span class="mb-6 inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-accent">
+      Docs
+    </span>
+    <h1 class="font-display text-4xl font-bold tracking-tight md:text-5xl">Documentación</h1>
+    <p class="mt-4 text-lg text-muted-foreground">
+      Quickstart, configuración, threat model y limitaciones — documentación pública del producto.
+    </p>
+
+    <ul class="mt-12 grid gap-3">
+      {docs.map((d) => (
+        <li>
+          <a href={`/docs/${d.slug}`}
+             class="group flex items-center justify-between rounded-xl border border-border bg-card px-6 py-4 transition hover:border-primary/50 hover:bg-primary/5">
+            <span class="font-medium group-hover:text-accent">{d.title}</span>
+            <span class="font-mono text-xs text-muted-foreground/60">{d.file}</span>
+          </a>
+        </li>
+      ))}
+      {docs.length === 0 && <p class="text-muted-foreground">No se encontraron docs.</p>}
+    </ul>
+  </main>
+  <Footer />
+</Base>

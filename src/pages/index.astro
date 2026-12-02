@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/site/Nav.astro';
+import Footer from '../components/site/Footer.astro';
+import Hero from '../components/Hero.astro';
+import StatsBand from '../components/StatsBand.astro';
+import EdgeSection from '../components/EdgeSection.astro';
+import PipelineSection from '../components/PipelineSection.astro';
+import WhySection from '../components/WhySection.astro';
+import ModesSection from '../components/ModesSection.astro';
+import CtaSection from '../components/CtaSection.astro';
+import ClickSpark from '../components/ClickSpark';
+---
+
+<Base title="PROXEA — Edge defensivo">
+  <ClickSpark client:load sparkColor="#34d399" sparkCount={10} sparkRadius={22}>
+    <Nav />
+    <Hero />
+    <StatsBand />
+    <EdgeSection />
+    <PipelineSection />
+    <WhySection />
+    <ModesSection />
+    <CtaSection />
+    <Footer />
+  </ClickSpark>
+</Base>
