@@ -45,24 +45,48 @@ const rows = [
 
   <div class="lgshots">
     <figure class="lgshot" data-tilt>
-      <div class="lgshot-frame">
-        <div class="lgshot-bar" aria-hidden="true">
-          <span class="lgshot-dots"><i></i><i></i><i></i></span>
-          <span class="lgshot-url">proxea-control · live events</span>
-        </div>
-        <img src="/media/panel-events.webp" alt="The Proxea control plane streaming live decisions: paths, scores, verdicts" width="1440" height="900" loading="lazy" />
+      <div class="lgshot-copy">
+        <h3>Every packet, a row.</h3>
+        <p>The control plane streams each decision as it happens — method, path, reason code, score, verdict.</p>
+        <ul class="lgshot-list">
+          <li>Live decision stream</li>
+          <li>Per-request scoring</li>
+          <li>Reason codes, not magic</li>
+          <li>One-click ban to layer 4</li>
+        </ul>
+        <figcaption>Replaying demo traffic. Not part of the open-source repo; it is one client of the documented control API.</figcaption>
       </div>
-      <figcaption>The real control plane, replaying demo traffic. Not part of the open-source repo; it is one client of the documented control API.</figcaption>
+      <div class="lgshot-visual">
+        <div class="lgshot-frame">
+          <div class="lgshot-bar" aria-hidden="true">
+            <span class="lgshot-dots"><i></i><i></i><i></i></span>
+            <span class="lgshot-url">proxea-control · live events</span>
+          </div>
+          <img src="/media/panel-events.webp" alt="The Proxea control plane streaming live decisions: paths, scores, verdicts" width="1440" height="900" loading="lazy" />
+        </div>
+      </div>
     </figure>
-    <figure class="lgshot" data-tilt>
-      <div class="lgshot-frame">
-        <div class="lgshot-bar" aria-hidden="true">
-          <span class="lgshot-dots"><i></i><i></i><i></i></span>
-          <span class="lgshot-url">proxea-control · fleet overview</span>
-        </div>
-        <img src="/media/panel-overview.webp" alt="Fleet overview in the control plane: edges, tenants and current scores" width="1440" height="1540" loading="lazy" />
+    <figure class="lgshot lgshot-rev" data-tilt>
+      <div class="lgshot-copy">
+        <h3>The fleet at a glance.</h3>
+        <p>Edges reporting, scores accumulating, bans propagating to nftables — one look tells you if the edge is idle or under fire.</p>
+        <ul class="lgshot-list">
+          <li>Edge heartbeats and versions</li>
+          <li>Score accumulation per source</li>
+          <li>Bans propagated to the firewall</li>
+          <li>Canary hits, zero false positives</li>
+        </ul>
+        <figcaption>The fleet view: every edge, every score, every ban — one surface.</figcaption>
       </div>
-      <figcaption>The fleet view: edges reporting, scores accumulating, bans propagated to nftables.</figcaption>
+      <div class="lgshot-visual">
+        <div class="lgshot-frame">
+          <div class="lgshot-bar" aria-hidden="true">
+            <span class="lgshot-dots"><i></i><i></i><i></i></span>
+            <span class="lgshot-url">proxea-control · fleet overview</span>
+          </div>
+          <img src="/media/panel-overview.webp" alt="Fleet overview in the control plane: edges, tenants and current scores" width="1440" height="1540" loading="lazy" />
+        </div>
+      </div>
     </figure>
   </div>
 </section>
@@ -142,31 +166,93 @@ const rows = [
     color: var(--lg-body, #c2c6bb);
   }
   .lgshots {
-    margin: 64px auto 0;
+    margin: 88px auto 0;
     padding: 0 clamp(20px, 4vw, 40px);
     max-width: 1200px;
-    display: flex; flex-direction: column; gap: 56px;
+    display: flex; flex-direction: column; gap: clamp(72px, 10vh, 128px);
   }
-  .lgshot { margin: 0; }
+  /* split asimetrico estilo vercel: copy angosto anclado al eje,
+     visual enorme que sangra mas alla del contenedor hacia el borde */
+  .lgshot {
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(230px, 290px) 1fr;
+    gap: clamp(24px, 3.5vw, 48px);
+    align-items: center;
+  }
+  .lgshot-rev {
+    grid-template-columns: 1fr minmax(230px, 290px);
+  }
+  .lgshot-rev .lgshot-copy { grid-column: 2; grid-row: 1; }
+  .lgshot-rev .lgshot-visual { grid-column: 1; grid-row: 1; }
+  .lgshot-copy h3 {
+    margin: 0 0 12px;
+    font-size: clamp(22px, 2.2vw, 27px); font-weight: 500; letter-spacing: -0.01em;
+    color: var(--lg-ink);
+  }
+  .lgshot-copy p {
+    margin: 0 0 20px;
+    font-size: 15.5px; line-height: 1.5;
+    color: var(--lg-body, #c2c6bb);
+  }
+  .lgshot-list {
+    margin: 0 0 22px; padding: 0;
+    list-style: none;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .lgshot-list li {
+    font-size: 13.5px; font-weight: 500;
+    color: var(--lg-muted);
+    padding-left: 14px;
+    position: relative;
+  }
+  .lgshot-list li::before {
+    content: '';
+    position: absolute; left: 0; top: 0.55em;
+    width: 5px; height: 5px; border-radius: 1px;
+    background: var(--lg-accent);
+    opacity: 0.75;
+  }
+  .lgshot figcaption {
+    font-size: 12.5px; line-height: 1.45;
+    color: var(--lg-muted);
+    opacity: 0.75;
+  }
+  .lgshot-visual { min-width: 0; }
+  /* el sangrado real: la visual se extiende hasta casi el borde del viewport.
+     solo en pantallas anchas; en el medio colapsa al contenedor */
+  @media (min-width: 1280px) {
+    .lgshot:not(.lgshot-rev) .lgshot-visual {
+      margin-right: calc((100vw - 1200px) / -2 - 16px);
+    }
+    .lgshot-rev .lgshot-visual {
+      margin-left: calc((100vw - 1200px) / -2 - 16px);
+    }
+  }
   .lgshot-frame {
-    background: var(--lg-surface);
-    border: 1px solid rgba(227, 226, 218, 0.09);
-    border-radius: 8px;
+    background: #1a231e;
+    border: 1px solid rgba(227, 226, 218, 0.14);
+    border-radius: 10px;
     overflow: hidden;
     transition: transform .25s ease-out;
     transform-style: preserve-3d;
     will-change: transform;
+    /* separacion luminosa: sombra profunda + aura emerald sutil que
+       levanta la ventana del canvas verde-negro — adios lectura opacada */
+    box-shadow:
+      0 42px 90px -24px rgba(0, 0, 0, 0.75),
+      0 0 110px -28px rgba(52, 211, 153, 0.22);
   }
   .lgshot-bar {
     display: flex; align-items: center; gap: 12px;
-    padding: 9px 14px;
-    background: rgba(227, 226, 218, 0.03);
-    border-bottom: 1px solid rgba(227, 226, 218, 0.07);
+    padding: 10px 16px;
+    background: #232d27;
+    border-bottom: 1px solid rgba(227, 226, 218, 0.09);
   }
   .lgshot-dots { display: flex; gap: 6px; }
   .lgshot-dots i {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: rgba(227, 226, 218, 0.18);
+    width: 9px; height: 9px; border-radius: 50%;
+    background: rgba(227, 226, 218, 0.22);
     display: block;
   }
   .lgshot-url {
@@ -176,11 +262,16 @@ const rows = [
   .lgshot-frame img {
     display: block; width: 100%; height: auto;
   }
-  .lgshot figcaption {
-    margin-top: 14px;
-    font-size: 14px; line-height: 1.4;
-    color: var(--lg-muted);
-    max-width: 60ch;
+  @media (max-width: 900px) {
+    .lgshot,
+    .lgshot-rev {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .lgshot-copy,
+    .lgshot-rev .lgshot-copy { grid-column: 1; grid-row: 1; }
+    .lgshot-visual,
+    .lgshot-rev .lgshot-visual { grid-column: 1; grid-row: 2; }
   }
   .lgboard {
     margin: 0 auto;
