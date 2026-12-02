@@ -43,14 +43,28 @@ const rows = [
     }
   </div>
 
-  <figure class="lgboard-proof">
-    <img src="/media/panel-events.webp" alt="The Proxea control plane streaming live decisions: paths, scores, verdicts" width="1440" height="900" loading="lazy" />
-    <figcaption>The real control plane, replaying demo traffic. Not part of the open-source repo; it is one client of the documented control API.</figcaption>
-  </figure>
-  <figure class="lgboard-proof">
-    <img src="/media/panel-overview.webp" alt="Fleet overview in the control plane: edges, tenants and current scores" width="1440" height="1540" loading="lazy" />
-    <figcaption>The fleet view: edges reporting, scores accumulating, bans propagated to nftables.</figcaption>
-  </figure>
+  <div class="lgshots">
+    <figure class="lgshot" data-tilt>
+      <div class="lgshot-frame">
+        <div class="lgshot-bar" aria-hidden="true">
+          <span class="lgshot-dots"><i></i><i></i><i></i></span>
+          <span class="lgshot-url">proxea-control · live events</span>
+        </div>
+        <img src="/media/panel-events.webp" alt="The Proxea control plane streaming live decisions: paths, scores, verdicts" width="1440" height="900" loading="lazy" />
+      </div>
+      <figcaption>The real control plane, replaying demo traffic. Not part of the open-source repo; it is one client of the documented control API.</figcaption>
+    </figure>
+    <figure class="lgshot" data-tilt>
+      <div class="lgshot-frame">
+        <div class="lgshot-bar" aria-hidden="true">
+          <span class="lgshot-dots"><i></i><i></i><i></i></span>
+          <span class="lgshot-url">proxea-control · fleet overview</span>
+        </div>
+        <img src="/media/panel-overview.webp" alt="Fleet overview in the control plane: edges, tenants and current scores" width="1440" height="1540" loading="lazy" />
+      </div>
+      <figcaption>The fleet view: edges reporting, scores accumulating, bans propagated to nftables.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <script>
@@ -73,7 +87,8 @@ const rows = [
 
   // rows enter one after another, like a departure board updating
   const rows = [...document.querySelectorAll('[data-row]')];
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
     rows.forEach((r) => r.classList.add('lgrow-pre'));
     const io = new IntersectionObserver(
       (entries) => {
@@ -88,6 +103,22 @@ const rows = [
       { threshold: 0.1 },
     );
     rows.forEach((r) => io.observe(r));
+  }
+
+  // tilt sutil estilo reactbits en las ventanas de evidencia — quieto, 3deg max
+  if (!reduceMotion && matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('[data-tilt]').forEach((fig) => {
+      const frame = fig.querySelector('.lgshot-frame');
+      fig.addEventListener('mousemove', (e) => {
+        const r = fig.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        frame.style.transform = `perspective(1100px) rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 3).toFixed(2)}deg)`;
+      });
+      fig.addEventListener('mouseleave', () => {
+        frame.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
+      });
+    });
   }
 </script>
 
@@ -110,16 +141,42 @@ const rows = [
     font-size: 16.5px; line-height: 1.45;
     color: var(--lg-body, #c2c6bb);
   }
-  .lgboard-proof {
+  .lgshots {
     margin: 64px auto 0;
     padding: 0 clamp(20px, 4vw, 40px);
     max-width: 1200px;
+    display: flex; flex-direction: column; gap: 56px;
   }
-  .lgboard-proof img {
+  .lgshot { margin: 0; }
+  .lgshot-frame {
+    background: var(--lg-surface);
+    border: 1px solid rgba(227, 226, 218, 0.09);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform .25s ease-out;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .lgshot-bar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 9px 14px;
+    background: rgba(227, 226, 218, 0.03);
+    border-bottom: 1px solid rgba(227, 226, 218, 0.07);
+  }
+  .lgshot-dots { display: flex; gap: 6px; }
+  .lgshot-dots i {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(227, 226, 218, 0.18);
+    display: block;
+  }
+  .lgshot-url {
+    font-size: 12px; color: var(--lg-muted);
+    font-family: "JetBrains Mono", ui-monospace, monospace; /* taste-skill-ignore — browser chrome de una ventana de app */
+  }
+  .lgshot-frame img {
     display: block; width: 100%; height: auto;
-    border-radius: 6px;
   }
-  .lgboard-proof figcaption {
+  .lgshot figcaption {
     margin-top: 14px;
     font-size: 14px; line-height: 1.4;
     color: var(--lg-muted);
