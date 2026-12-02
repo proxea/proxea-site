@@ -1,35 +1,104 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Nav from '../../components/site/Nav.astro';
-import Footer from '../../components/site/Footer.astro';
+import LandingNav from '../../components/landing/LandingNav.astro';
+import LandingFooter from '../../components/landing/LandingFooter.astro';
 import { getDocs } from '../../lib/docs';
 
 const docs = getDocs();
+
+const blurbs: Record<string, string> = {
+  '01-quickstart': 'Three minutes from zero to invisible: install, wire your app, verify it yourself.',
+  '02-configuration': 'Every switch in edge.yaml, in order: upstream, profile, scoring, bans, tarpit.',
+  '03-threat-model': 'What proxea defends against, what it assumes, and what it never promises.',
+  '04-limitations': 'The honest list of what the edge cannot do. Read before deploying.',
+  '05-security': 'How to report a vulnerability, and how the project handles them.',
+  '06-tuning': 'Performance, sizing and the knobs that matter under real traffic.',
+};
 ---
 
-<Base title="PROXEA — Docs">
-  <Nav />
-  <main class="mx-auto max-w-4xl px-6 py-20">
-    <span class="mb-6 inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-accent">
-      Docs
-    </span>
-    <h1 class="font-display text-4xl font-bold tracking-tight md:text-5xl">Documentación</h1>
-    <p class="mt-4 text-lg text-muted-foreground">
-      Quickstart, configuración, threat model y limitaciones — documentación pública del producto.
-    </p>
-
-    <ul class="mt-12 grid gap-3">
-      {docs.map((d) => (
-        <li>
-          <a href={`/docs/${d.slug}`}
-             class="group flex items-center justify-between rounded-xl border border-border bg-card px-6 py-4 transition hover:border-primary/50 hover:bg-primary/5">
-            <span class="font-medium group-hover:text-accent">{d.title}</span>
-            <span class="font-mono text-xs text-muted-foreground/60">{d.file}</span>
-          </a>
-        </li>
-      ))}
-      {docs.length === 0 && <p class="text-muted-foreground">No se encontraron docs.</p>}
-    </ul>
-  </main>
-  <Footer />
+<Base
+  title="Proxea — Docs"
+  description="Quickstart, configuration, threat model and limitations — the public product documentation."
+>
+  <div class="lg-page">
+    <LandingNav />
+    <main class="lgdocs">
+      <h1 class="lgdocs-h1">Docs.</h1>
+      <p class="lgdocs-lead">
+        Everything is in the repo, versioned with the code. The same files
+        render here — nothing published that the source does not say.
+      </p>
+      <ul class="lgdocs-list">
+        {docs.map((d) => (
+          <li>
+            <a class="lgdocs-item" href={`/docs/${d.slug}`}>
+              <span class="lgdocs-item-main">
+                <span class="lgdocs-item-title">{d.title}</span>
+                <span class="lgdocs-item-blurb">{blurbs[d.slug] ?? ''}</span>
+              </span>
+              <span class="lgdocs-item-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </main>
+    <LandingFooter />
+  </div>
 </Base>
+
+<style>
+  .lg-page {
+    background: var(--lg-bg);
+    color: var(--lg-ink);
+    font-family: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100svh;
+    display: flex; flex-direction: column;
+  }
+  .lgdocs {
+    flex: 1;
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    padding: clamp(48px, 8vh, 88px) clamp(20px, 4vw, 40px) 10vh;
+  }
+  .lgdocs-h1 {
+    margin: 0;
+    font-size: clamp(36px, 4.2vw, 52px); font-weight: 500;
+    letter-spacing: -0.02em; line-height: 1.08;
+  }
+  .lgdocs-lead {
+    margin: 18px 0 48px;
+    max-width: 56ch;
+    font-size: 16.5px; line-height: 1.5; color: var(--lg-body, #c2c6bb);
+  }
+  .lgdocs-list {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: 4px;
+    max-width: 860px;
+  }
+  .lgdocs-item {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px;
+    margin: 0 -14px; padding: 18px 14px;
+    border-radius: 4px;
+    text-decoration: none; color: inherit;
+    transition: background-color .15s ease;
+  }
+  .lgdocs-item:hover { background: var(--lg-surface); }
+  .lgdocs-item-title {
+    display: block;
+    font-size: 19px; font-weight: 500; letter-spacing: -0.01em;
+  }
+  .lgdocs-item-blurb {
+    display: block;
+    margin-top: 4px;
+    font-size: 14.5px; line-height: 1.4; color: var(--lg-muted);
+  }
+  .lgdocs-item-arrow {
+    color: var(--lg-muted); font-size: 18px;
+    transition: color .15s, transform .15s;
+  }
+  .lgdocs-item:hover .lgdocs-item-arrow {
+    color: var(--lg-accent);
+    transform: translateX(4px);
+  }
+</style>
