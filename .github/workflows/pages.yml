@@ -8,6 +8,8 @@ on:
   workflow_dispatch:
 
 permissions:
+  contents: read     # sin esto el checkout falla: declarar cualquier permiso
+                     # pone el resto en none y el token ni lee el propio repo
   pages: write
   id-token: write
 
