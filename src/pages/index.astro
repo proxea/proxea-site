@@ -13,6 +13,18 @@ import LandingFooter from '../components/landing/LandingFooter.astro';
 <Base
   title="Proxea — the reverse proxy that isn't there"
   description="Self-hosted defensive edge. Every denial is byte-identical to a stock nginx 404 — attackers learn nothing, defenders see everything."
+  jsonld={{
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Proxea',
+    applicationCategory: 'SecurityApplication',
+    operatingSystem: 'Linux',
+    url: 'https://proxea.dev',
+    description: 'Self-hosted defensive reverse proxy designed to be undetectable: every denial is byte-identical to a stock nginx 404. Behavior scoring, honeypots, canary tokens, layer-4 nftables bans, OWASP CRS.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    license: 'https://www.apache.org/licenses/LICENSE-2.0',
+    sourceOrganization: { '@type': 'Organization', name: 'Proxea', url: 'https://github.com/proxea' },
+  }}
 >
   <div class="lg-page">
     <LandingNav />

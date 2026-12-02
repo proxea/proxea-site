@@ -11,12 +11,19 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  ogType?: string;
+  jsonld?: Record<string, unknown>;
 }
 
 const {
   title = 'Proxea — the reverse proxy that isn\'t there',
-  description = 'Self-hosted defensive edge: byte-identical nginx 404 denials, L4 bans, OWASP CRS. No SaaS, no telemetry.'
+  description = 'Self-hosted defensive edge: byte-identical nginx 404 denials, L4 bans, OWASP CRS. No SaaS, no telemetry.',
+  ogType = 'website',
+  jsonld,
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og.png', Astro.site).href;
 ---
 
 <!doctype html>
@@ -31,6 +38,22 @@ const {
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
     <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500&display=swap" rel="stylesheet" />
     <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Proxea" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonld && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+    )}
   </head>
   <body class="bg-background text-foreground min-h-svh">
     <slot />

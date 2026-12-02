@@ -11,7 +11,7 @@ export function getStaticPaths() {
 const { post } = Astro.props;
 ---
 
-<Base title={`Proxea — ${post.title}`} description={post.excerpt || post.title}>
+<Base title={`Proxea — ${post.title}`} description={post.excerpt || post.title} ogType="article">
   <div class="lg-page">
     <LandingNav />
     <main class="lgdoc">
