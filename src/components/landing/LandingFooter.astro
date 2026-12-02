@@ -3,24 +3,30 @@
 ---
 
 <footer class="lgfooter">
-  <div class="lgfooter-links">
-    <a href="https://github.com/proxea/proxea">GitHub</a>
-    <a href="/docs">Docs</a>
-    <a href="https://github.com/proxea/proxea/blob/main/SECURITY.md">Security</a>
-    <a href="/status">Status</a>
+  <div class="lgfooter-meta">
+    <nav class="lgfooter-links" aria-label="footer">
+      <a href="https://github.com/proxea/proxea">GitHub</a>
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/proxea/proxea/blob/main/SECURITY.md">Security</a>
+      <a href="/status">Status</a>
+    </nav>
+    <div class="lgfooter-legal">Apache-2.0 · self-hosted, no telemetry</div>
   </div>
-  <div class="lgfooter-legal">Apache-2.0 · self-hosted, no telemetry</div>
   <div class="lgfooter-name" aria-hidden="true">PROXEA</div>
 </footer>
 
 <style>
   .lgfooter {
-    padding: 64px 24px 0;
+    padding: 72px 24px 0;
     overflow: hidden;
+  }
+  .lgfooter-meta {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 20px 32px; flex-wrap: wrap;
+    max-width: 1280px; margin: 0 auto;
   }
   .lgfooter-links {
     display: flex; gap: 28px; flex-wrap: wrap;
-    margin-bottom: 18px;
   }
   .lgfooter-links a {
     color: var(--lg-muted); text-decoration: none; font-size: 15px;
@@ -28,16 +34,16 @@
   .lgfooter-links a:hover { color: var(--lg-ink); }
   .lgfooter-legal {
     color: var(--lg-muted); font-size: 13px;
-    margin-bottom: 56px;
   }
   .lgfooter-name {
-    font-size: clamp(80px, 17.5vw, 300px);
+    font-size: clamp(72px, 15.5vw, 260px);
     font-weight: 500; letter-spacing: -0.04em; line-height: 0.82;
-    color: var(--lg-surface-2);
+    color: #2f3c33;
     text-align: center;
     user-select: none;
-    /* el recorte es intencional: la palabra sangra fuera del borde inferior
-       de la página — no hay nada después que pueda pisar */
-    transform: translateY(0.15em);
+    margin-top: 36px;
+    /* recorte deliberado pero generoso: se ve ~85% de la letra y solo
+       el pie sangra fuera del borde — se lee PROXEA, no formas comidas */
+    transform: translateY(0.07em);
   }
 </style>

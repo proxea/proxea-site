@@ -93,26 +93,26 @@ const rows = [
 
 <style>
   .lgboard-wrap {
-    padding: 14vh 0 12vh;
+    padding: 9vh 0 10vh;
     overflow: hidden;
   }
   .lgboard-h2 {
     margin: 0 0 14px;
-    padding: 0 22px;
+    padding: 0 24px;
     font-size: 28px; font-weight: 500; letter-spacing: -0.01em;
     color: var(--lg-ink);
   }
   .lgboard-lead {
-    margin: 0 0 44px;
-    padding: 0 22px;
+    margin: 0 0 36px;
+    padding: 0 24px;
     max-width: 52ch;
     font-size: 16.5px; line-height: 1.45;
     color: var(--lg-body, #c2c6bb);
   }
   .lgboard-proof {
-    margin: 64px auto 0;
-    padding: 0 22px;
-    max-width: 1080px;
+    margin: 64px 0 0;
+    padding: 0 24px;
+    max-width: 1104px;
   }
   .lgboard-proof img {
     display: block; width: 100%; height: auto;
@@ -127,9 +127,6 @@ const rows = [
   .lgboard {
     margin: 0 12px;
     display: flex; flex-direction: column; gap: 4px;
-    /* first and last rows clipped by the section edges */
-    transform: translateY(-36px);
-    margin-bottom: -36px;
   }
   .lgrow {
     background: var(--lg-surface);
@@ -155,7 +152,7 @@ const rows = [
     align-items: center;
     gap: 16px;
     min-height: 72px;
-    padding: 0 22px;
+    padding: 0 12px;
     background: transparent; border: 0; cursor: pointer;
     font: inherit; text-align: left; color: inherit;
   }
@@ -183,7 +180,7 @@ const rows = [
   .v-tarpit { background: rgba(217,164,65,.16); color: #d9a441; }
   .v-banned { background: #e06c5b; color: #101614; }
   .lgrow-detail {
-    padding: 0 22px 20px;
+    padding: 0 12px 20px;
   }
   .lgrow-detail p {
     margin: 0; max-width: 62ch;
