@@ -1,27 +1,68 @@
 ---
 import Base from '../layouts/Base.astro';
-import Nav from '../components/site/Nav.astro';
-import Footer from '../components/site/Footer.astro';
-import Hero from '../components/Hero.astro';
-import StatsBand from '../components/StatsBand.astro';
-import EdgeSection from '../components/EdgeSection.astro';
-import PipelineSection from '../components/PipelineSection.astro';
-import WhySection from '../components/WhySection.astro';
-import ModesSection from '../components/ModesSection.astro';
-import CtaSection from '../components/CtaSection.astro';
-import ClickSpark from '../components/ClickSpark';
+import LandingHero from '../components/landing/LandingHero.astro';
+import ProofRunOn from '../components/landing/ProofRunOn.astro';
+import HowItWorks from '../components/landing/HowItWorks.astro';
+import FeatureBands from '../components/landing/FeatureBands.astro';
+import DecisionBoard from '../components/landing/DecisionBoard.astro';
+import CtaFirst from '../components/landing/CtaFirst.astro';
+import LandingFooter from '../components/landing/LandingFooter.astro';
 ---
 
-<Base title="PROXEA — Edge defensivo">
-  <ClickSpark client:load sparkColor="#34d399" sparkCount={10} sparkRadius={22}>
-    <Nav />
-    <Hero />
-    <StatsBand />
-    <EdgeSection />
-    <PipelineSection />
-    <WhySection />
-    <ModesSection />
-    <CtaSection />
-    <Footer />
-  </ClickSpark>
+<Base
+  title="Proxea — the reverse proxy that isn't there"
+  description="Self-hosted defensive edge. Every denial is byte-identical to a stock nginx 404 — attackers learn nothing, defenders see everything."
+>
+  <div class="lg-page">
+    <LandingHero />
+    <ProofRunOn />
+    <HowItWorks />
+    <FeatureBands />
+    <DecisionBoard />
+    <CtaFirst />
+    <LandingFooter />
+  </div>
 </Base>
+
+<script>
+  // motion layer: sections rise into view once, slowly. transform+opacity
+  // only; reduced-motion users get the page fully visible, instantly.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sections = [...document.querySelectorAll('.lg-page > section')].slice(1);
+  if (!reduce && 'IntersectionObserver' in window) {
+    sections.forEach((s) => s.classList.add('lg-reveal'));
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('lg-in');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.05 },
+    );
+    sections.forEach((s) => io.observe(s));
+  }
+</script>
+
+<style>
+  .lg-page {
+    background: var(--lg-bg);
+    color: var(--lg-ink);
+    font-family: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  :global(.lg-reveal) {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .6s ease-out, transform .6s ease-out;
+  }
+  :global(.lg-reveal.lg-in) {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.lg-reveal) { opacity: 1; transform: none; transition: none; }
+  }
+</style>

@@ -1,0 +1,113 @@
+---
+import TerminalDemo from './TerminalDemo.astro';
+// Hero — "column on one line": everything hangs on one vertical alignment
+// 27% in. No nav bar. Quiet headline; the product performs the rest.
+---
+
+<section class="lghero">
+  <div class="lg-axis">
+    <svg class="lg-mark lg-casc" width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path fill="#34d399" fill-rule="evenodd" d="M13 8h12.6c6.5.5 12.4 4.6 12.4 10s-5.9 9.5-12.4 10H25v12H13V8Zm12 5v10h.6c3.4-.2 5.4-2.4 5.4-5s-2-4.8-5.4-5H25Z" />
+    </svg>
+
+    <div class="lg-col">
+      <h1 class="lg-h1 lg-casc">The reverse proxy<br />that isn't there.</h1>
+      <p class="lg-sub lg-casc">
+        A self-hosted defensive edge. Every denial it serves is byte-identical
+        to a stock nginx 404. Attackers learn nothing, and the ones who keep
+        digging ban themselves.
+      </p>
+      <div class="lg-actions lg-casc">
+        <a class="lg-btn" href="/docs/quickstart">Self-host it</a>
+        <a class="lg-textlink" href="https://github.com/proxea/proxea">GitHub →</a>
+        <a class="lg-textlink" href="/docs">Docs →</a>
+      </div>
+    </div>
+
+    <div class="lg-demo lg-casc">
+      <TerminalDemo />
+    </div>
+  </div>
+</section>
+
+<script>
+  // entrance cascade for the hero parts; skipped under reduced-motion
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const parts = document.querySelectorAll('.lghero .lg-casc');
+    parts.forEach((el, i) => {
+      el.style.transitionDelay = `${120 + i * 110}ms`;
+      el.classList.add('lg-pre');
+    });
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => parts.forEach((el) => el.classList.add('lg-in'))),
+    );
+  }
+</script>
+
+<style>
+  .lghero {
+    position: relative;
+    min-height: 100svh;
+    padding-bottom: 120px;
+  }
+  .lg-casc { }
+  .lg-pre {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .55s ease-out, transform .55s ease-out;
+  }
+  .lg-pre.lg-in {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lg-pre { opacity: 1; transform: none; transition: none; }
+  }
+  .lg-axis {
+    margin-left: 27%;
+    padding-right: 24px;
+  }
+  .lg-mark { display: block; margin-top: 56px; }
+  .lg-col {
+    width: 460px; max-width: 100%;
+    margin-top: 15vh;
+  }
+  .lg-h1 {
+    font-size: clamp(34px, 4vw, 44px); font-weight: 500; line-height: 1.12;
+    letter-spacing: -0.01em; color: var(--lg-ink);
+    margin: 0;
+  }
+  .lg-sub {
+    margin-top: 18px;
+    font-size: 16.5px; line-height: 1.5; color: var(--lg-body, #c2c6bb);
+  }
+  .lg-actions {
+    margin-top: 28px;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .lg-btn {
+    display: inline-block;
+    background: var(--lg-accent); color: var(--lg-accent-ink);
+    font-weight: 500; font-size: 15px;
+    padding: 10px 18px; border-radius: 4px;
+    text-decoration: none;
+    transition: filter .15s;
+  }
+  .lg-btn:hover { filter: brightness(1.1); }
+  .lg-textlink {
+    color: var(--lg-muted); font-size: 15px; text-decoration: none;
+  }
+  .lg-textlink:hover { color: var(--lg-ink); }
+  .lg-demo {
+    margin-top: 9vh;
+    width: min(720px, 100%);
+  }
+
+  @media (max-width: 720px) {
+    .lg-axis { margin-left: 24px; padding-right: 24px; }
+    .lg-mark { margin-top: 32px; }
+    .lg-col { margin-top: 8vh; }
+    .lg-docslink { top: 28px; right: 24px; }
+    .lg-demo { width: 100%; }
+  }
+</style>

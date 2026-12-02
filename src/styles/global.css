@@ -4,6 +4,20 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  /* landing redesign — direction "product-performs": green-black and bone,
+     acento esmeralda de marca en lugar del jade repartido (color propio del sujeto) */
+  --lg-bg: #161c1a;
+  --lg-surface: #1f2725;
+  --lg-surface-2: #263029;
+  --lg-ink: #e3e2da;
+  --lg-muted: #8e948d;
+  --lg-body: #c2c6bb;
+  --lg-accent: #34d399;
+  --lg-accent-deep: #0a8f63;
+  --lg-accent-ink: #0c1512;
+  --lg-red: #e06c5b;
+  --lg-amber: #d9a441;
+
   --background: #060a09;
   --foreground: #fafaf9;
   --card: #0c1210;

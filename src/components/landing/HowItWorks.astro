@@ -1,0 +1,117 @@
+---
+// How it works — call and response column. What you give, what comes back.
+// Same vertical axis as the hero. Code in real pre/code with copy buttons.
+---
+
+<section class="lghiw">
+  <h2 class="lg-h2">Three minutes to invisible.</h2>
+
+  <div class="lghiw-exchange">
+    <p class="lghiw-step">First, install it where your app lives.</p>
+    <div class="lgcode" data-ui>
+      <pre><code>sudo bash deploy/install.sh</code></pre>
+      <button type="button" class="lgcopy" data-copy="sudo bash deploy/install.sh">copy</button>
+    </div>
+    <div class="lghiw-response" data-ui>
+      <pre class="lgterm-sm">[install] proxea-edge + proxea-control installed
+[install] admin token generated, stored at /etc/proxea/admin.token
+[install] systemd: proxea-edge.service, proxea-control.service enabled</pre>
+    </div>
+  </div>
+
+  <div class="lghiw-exchange">
+    <p class="lghiw-step">Then put your app behind it.</p>
+    <div class="lgcode" data-ui>
+      <pre><code># /etc/proxea/edge.yaml
+upstream: http://127.0.0.1:3000
+profile: ghost</code></pre>
+      <button type="button" class="lgcopy" data-copy="upstream: http://127.0.0.1:3000">copy</button>
+    </div>
+    <div class="lghiw-response" data-ui>
+      <pre class="lgterm-sm">$ curl http://127.0.0.1:8092/_proxea/fingerprint
+headers: clean · error pages: stock nginx · timing: jittered
+verdict: <b>invisible</b></pre>
+    </div>
+  </div>
+
+  <div class="lghiw-exchange">
+    <p class="lghiw-step">Now verify what an attacker gets, yourself.</p>
+    <div class="lgcode" data-ui>
+      <pre><code>curl -s https://your-domain/.env         | sha256sum
+curl -s https://your-domain/no-such-path | sha256sum</code></pre>
+      <button type="button" class="lgcopy" data-copy="curl -s https://your-domain/.env | sha256sum">copy</button>
+    </div>
+    <div class="lghiw-response lghiw-wide" data-ui>
+      <pre class="lgterm-sm">a4398f02…  -
+a4398f02…  -
+
+the honeypot and the path that never existed answer with the same
+bytes. denied and non-existent are indistinguishable. that's the point.</pre>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.lgcopy').forEach((b) => {
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy || '');
+        b.textContent = 'copied';
+        setTimeout(() => (b.textContent = 'copy'), 1400);
+      } catch { /* clipboard unavailable, no-op */ }
+    });
+  });
+</script>
+
+<style>
+  .lghiw {
+    margin-left: 27%;
+    padding: 0 24px 20vh;
+    max-width: 900px;
+  }
+  .lg-h2 {
+    font-size: 28px; font-weight: 500; letter-spacing: -0.01em;
+    color: var(--lg-ink); margin: 0 0 56px;
+  }
+  .lghiw-exchange { margin-bottom: 88px; max-width: 560px; }
+  .lghiw-step {
+    font-size: 20px; font-weight: 500; color: var(--lg-ink);
+    margin: 0 0 16px;
+  }
+  .lgcode {
+    position: relative;
+    background: var(--lg-surface); border-radius: 4px; padding: 20px;
+  }
+  .lgcode pre { margin: 0; overflow-x: auto; }
+  .lgcode code {
+    font-family: "JetBrains Mono", ui-monospace, monospace; /* taste-skill-ignore — real code in pre/code */
+    font-size: 14px; color: var(--lg-ink); line-height: 1.5;
+  }
+  .lgcopy {
+    position: absolute; top: 10px; right: 10px;
+    font-size: 12px; font-family: inherit;
+    background: rgba(142,148,141,.18); color: var(--lg-ink);
+    border: 0; border-radius: 4px;
+    padding: 4px 10px; cursor: pointer;
+  }
+  .lgcopy:hover { background: rgba(142,148,141,.35); }
+  .lghiw-response {
+    margin: 14px 0 0 56px;
+  }
+  .lghiw-wide {
+    margin-left: 0;
+    max-width: 760px;
+  }
+  .lgterm-sm {
+    margin: 0;
+    background: #101614; border-radius: 4px; padding: 16px 18px;
+    font-family: "JetBrains Mono", ui-monospace, monospace; /* taste-skill-ignore — terminal output */
+    font-size: 13px; line-height: 1.55; color: #b7bcb2;
+    white-space: pre-wrap;
+  }
+  .lgterm-sm b { color: var(--lg-accent); font-weight: 500; }
+  @media (max-width: 720px) {
+    .lghiw { margin-left: 24px; }
+    .lghiw-response { margin-left: 0; }
+  }
+</style>

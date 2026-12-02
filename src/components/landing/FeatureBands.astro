@@ -1,0 +1,166 @@
+---
+// Features; sentences with switches. Each capability IS literally a
+// switch in edge.yaml, so the page lets you flip them. All on at load.
+const bands = [
+  {
+    sentence: 'Answer every probe with the exact same nothing.',
+    consequence: 'byte-identical 404, zero product signature',
+    on: true, tone: 'a',
+  },
+  {
+    sentence: 'Ban attackers at layer 4, not in HTTP.',
+    consequence: 'nftables drop. No 403 page, no retry surface',
+    on: true, tone: 'b',
+  },
+  {
+    sentence: 'Detect everything with the full OWASP CRS.',
+    consequence: 'CRS v4 compiled in, virtual patching without restarts',
+    on: true, tone: 'c',
+  },
+  {
+    sentence: 'Trap scanners in honeypots and canaries.',
+    consequence: 'zero false positives. No legitimate client can know they exist',
+    on: true, tone: 'd',
+  },
+  {
+    sentence: 'Waste their time in a ghost tarpit.',
+    consequence: 'slow as a dying nginx. Looks like nothing, costs them hours',
+    on: true, tone: 'a',
+  },
+];
+---
+
+<section class="lgbands" aria-label="capabilities">
+  <h2 class="lgbands-h2">Each of these is one switch in edge.yaml.</h2>
+  {
+    bands.map((b) => (
+      <div class={`lgband tone-${b.tone} ${b.on ? 'is-on' : ''}`} data-band>
+        <div class="lgband-inner">
+          <div class="lgband-text">
+            <p class="lgband-sentence">{b.sentence}</p>
+            <p class="lgband-cons" hidden={!b.on}>{b.consequence}</p>
+          </div>
+          <button type="button" class="lgswitch" role="switch" aria-checked={b.on} aria-label={b.sentence}>
+            <span class="lgswitch-knob" />
+          </button>
+        </div>
+      </div>
+    ))
+  }
+</section>
+
+<script>
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const allBands = [...document.querySelectorAll('[data-band]')];
+
+  allBands.forEach((band) => {
+    const sw = band.querySelector('.lgswitch');
+    const cons = band.querySelector('.lgband-cons');
+    sw.addEventListener('click', () => {
+      const on = !band.classList.contains('is-on');
+      band.classList.toggle('is-on', on);
+      sw.setAttribute('aria-checked', String(on));
+      cons.hidden = !on;
+    });
+  });
+
+  // the page configures itself: bands start dark and each switch flips on
+  // as it scrolls into view — capabilities as switches, literally performed
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const flip = (band, on) => {
+      band.classList.toggle('is-on', on);
+      band.querySelector('.lgswitch').setAttribute('aria-checked', String(on));
+      band.querySelector('.lgband-cons').hidden = !on;
+    };
+    allBands.forEach((b) => flip(b, false));
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            const idx = allBands.indexOf(e.target);
+            setTimeout(() => flip(e.target, true), (idx % 5) * 150);
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.2 },
+    );
+    allBands.forEach((b) => io.observe(b));
+  }
+</script>
+
+<style>
+  .lgband {
+    min-height: 20vh;
+    display: flex; align-items: center;
+    transition: background-color .3s ease;
+    background: transparent;
+  }
+  .lgband-inner {
+    width: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 32px;
+    padding: 34px 24px;
+    max-width: 1280px; margin: 0 auto;
+  }
+  .lgband-sentence {
+    margin: 0;
+    font-size: clamp(24px, 3.2vw, 44px);
+    font-weight: 400; letter-spacing: -0.02em; line-height: 1.1;
+    color: var(--lg-muted);
+    transition: color .3s ease;
+    max-width: 20ch;
+  }
+  .lgband-cons {
+    margin: 12px 0 0;
+    font-size: 17px; line-height: 1.4;
+  }
+  .lgband.is-on .lgband-sentence { color: inherit; }
+
+  /* tones when on; flat fields, one per band, no gradients */
+  .lgbands-h2 {
+    margin: 0 auto;
+    padding: 60px 24px 8px;
+    max-width: 1280px;
+    font-size: 20px; font-weight: 500; letter-spacing: -0.01em;
+    color: var(--lg-body, #c2c6bb);
+  }
+  .lgband.is-on.tone-a { background: var(--lg-accent); color: var(--lg-accent-ink); }
+  .lgband.is-on.tone-b { background: #0a5c41; color: #f0faf5; }
+  .lgband.is-on.tone-c { background: var(--lg-surface-2); color: var(--lg-ink); }
+  .lgband.is-on.tone-d { background: var(--lg-amber); color: #23180a; }
+  .tone-a .lgband-cons, .tone-d .lgband-cons { color: rgba(12,21,18,.78); }
+  .tone-b .lgband-cons { color: rgba(240,250,245,.82); }
+  .tone-c .lgband-cons { color: rgba(232,245,238,.78); }
+
+  .lgswitch {
+    flex-shrink: 0;
+    width: 2.4em; height: 1.3em;
+    font-size: 30px;
+    border-radius: 999px;
+    border: 0; cursor: pointer;
+    background: rgba(142,148,141,.35);
+    position: relative;
+    transition: background-color .2s ease;
+    padding: 0;
+  }
+  .lgswitch-knob {
+    position: absolute; top: .15em; left: .15em;
+    width: 1em; height: 1em; border-radius: 50%;
+    background: #e3e2da;
+    transition: transform .2s ease;
+    display: block;
+  }
+  .lgband.is-on .lgswitch { background: rgba(12,21,18,.45); }
+  .lgband.is-on .lgswitch-knob { transform: translateX(1.1em); }
+  .lgswitch:focus-visible { outline: 2px solid var(--lg-ink); outline-offset: 3px; }
+
+  @media (max-width: 720px) {
+    .lgband { min-height: 132px; }
+    .lgband-sentence { font-size: 22px; max-width: 88%; }
+    .lgswitch { font-size: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lgband, .lgband-sentence, .lgswitch, .lgswitch-knob { transition: none; }
+  }
+</style>

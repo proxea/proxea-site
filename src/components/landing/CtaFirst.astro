@@ -1,0 +1,107 @@
+---
+// CTA — the first step, already open. Closing line left-bottom, and the
+// real first step (the install command) already open on the right.
+---
+
+<section class="lgcta">
+  <div class="lgcta-left">
+    <p class="lgcta-line">Say<br />nothing.</p>
+    <p class="lgcta-sub">One binary, one config file. No account, no telemetry, no SaaS.</p>
+  </div>
+  <div class="lgcta-right">
+    <div class="lgcta-term" data-ui>
+      <div class="lgcta-termhead">the first step, on your server</div>
+      <pre><code>git clone https://github.com/proxea/proxea
+cd proxea
+sudo bash deploy/install.sh</code></pre>
+      <button type="button" class="lgcopy" data-copy="git clone https://github.com/proxea/proxea && cd proxea && sudo bash deploy/install.sh">copy</button>
+      <p class="lgcta-afternote">Three minutes later your app answers probes with byte-identical nothing. <a href="/docs/quickstart">Full quickstart →</a></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.lgcta .lgcopy').forEach((b) => {
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy || '');
+        b.textContent = 'copied';
+        setTimeout(() => (b.textContent = 'copy'), 1400);
+      } catch { /* no-op */ }
+    });
+  });
+</script>
+
+<style>
+  .lgcta {
+    background: var(--lg-accent);
+    color: var(--lg-accent-ink);
+    min-height: 66svh;
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 40px;
+    padding: 40px;
+    position: relative;
+  }
+  .lgcta-left {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding-bottom: 20px;
+  }
+  .lgcta-line {
+    margin: 0;
+    font-size: clamp(56px, 7vw, 112px);
+    font-weight: 500; letter-spacing: -0.03em; line-height: 0.92;
+  }
+  .lgcta-sub {
+    margin: 22px 0 0;
+    font-size: 17px; line-height: 1.4;
+    color: rgba(12,21,18,.75);
+    max-width: 34ch;
+  }
+  .lgcta-left, .lgcta-right { min-width: 0; }
+  .lgcta-right {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lgcta-term {
+    position: relative;
+    width: min(440px, 100%);
+    background: #101614; color: #e3e2da;
+    border-radius: 8px;
+    padding: 0 0 18px;
+  }
+  .lgcta-termhead {
+    padding: 12px 18px;
+    font-size: 12px; color: #8e948d;
+    background: #1f2725;
+    border-radius: 8px 8px 0 0;
+  }
+  .lgcta-term pre {
+    margin: 0; padding: 18px;
+    overflow-x: auto;
+  }
+  .lgcta-term code {
+    font-family: "JetBrains Mono", ui-monospace, monospace; /* taste-skill-ignore — real code in pre/code */
+    font-size: 13.5px; line-height: 1.6;
+  }
+  .lgcta-term .lgcopy {
+    position: absolute; top: 8px; right: 10px;
+    font-size: 12px; font-family: inherit;
+    background: transparent; color: #8e948d;
+    border: 1px solid rgba(227,226,218,.2); border-radius: 4px; /* taste-skill-ignore — inside data-ui fragment */
+    padding: 3px 9px; cursor: pointer;
+  }
+  .lgcta-term .lgcopy:hover { color: #e3e2da; }
+  .lgcta-afternote {
+    margin: 0; padding: 0 18px;
+    font-size: 14px; line-height: 1.45; color: #8e948d;
+  }
+  .lgcta-afternote a { color: var(--lg-accent); text-decoration: none; }
+  .lgcta-afternote a:hover { text-decoration: underline; }
+
+  @media (max-width: 860px) {
+    .lgcta { grid-template-columns: 1fr; min-height: 84svh; padding: 28px 20px; }
+    .lgcta-left { justify-content: flex-start; padding-bottom: 0; }
+    .lgcta-line { font-size: 13vw; }
+    .lgcta-right { align-items: flex-end; }
+  }
+</style>

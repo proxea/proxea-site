@@ -1,0 +1,42 @@
+---
+// Footer — the name returns at full width. A designed close, not a sitemap.
+---
+
+<footer class="lgfooter">
+  <div class="lgfooter-links">
+    <a href="https://github.com/proxea/proxea">GitHub</a>
+    <a href="/docs">Docs</a>
+    <a href="https://github.com/proxea/proxea/blob/main/SECURITY.md">Security</a>
+    <a href="/status">Status</a>
+  </div>
+  <div class="lgfooter-name" aria-hidden="true">PROXEA</div>
+  <div class="lgfooter-legal">Apache-2.0 · self-hosted, no telemetry</div>
+</footer>
+
+<style>
+  .lgfooter {
+    padding: 64px 24px 24px;
+    overflow: hidden;
+  }
+  .lgfooter-links {
+    display: flex; gap: 28px; flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .lgfooter-links a {
+    color: var(--lg-muted); text-decoration: none; font-size: 15px;
+  }
+  .lgfooter-links a:hover { color: var(--lg-ink); }
+  .lgfooter-name {
+    font-size: clamp(80px, 17.5vw, 300px);
+    font-weight: 500; letter-spacing: -0.04em; line-height: 0.82;
+    color: var(--lg-surface-2);
+    text-align: center;
+    user-select: none;
+    transform: translateY(0.12em);
+  }
+  .lgfooter-legal {
+    text-align: center;
+    color: var(--lg-muted); font-size: 13px;
+    padding-bottom: 12px;
+  }
+</style>

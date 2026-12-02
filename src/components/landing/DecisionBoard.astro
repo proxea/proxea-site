@@ -1,0 +1,210 @@
+---
+// Showcase; the decision log as a departure board. Real rows from the demo
+// data model: what the control plane saw while the attacker saw nothing.
+const rows = [
+  { ip: '167.71.44.9', method: 'PUT', path: '/wp-login.php', reason: 'canary:wp', score: 92, verdict: 'deny',
+    detail: 'Touched a canary path that exists nowhere but the control plane. No legitimate client can know it; zero ambiguity, instant escalation.' },
+  { ip: '91.240.118.3', method: 'GET', path: '/.env', reason: 'honeypot', score: 88, verdict: 'deny',
+    detail: 'Honeypot contact. The response was the stock nginx 404; the attacker cannot tell the trap fired.' },
+  { ip: '185.220.101.4', method: 'POST', path: '/search?q=1%27OR%271', reason: 'waf:crs-942', score: 80, verdict: 'deny',
+    detail: 'CRS rule 942100; SQL injection probe. Detection-only mode still feeds the score.' },
+  { ip: '203.0.113.44', method: 'GET', path: '/backup.zip', reason: 'enum:backup-hunt', score: 64, verdict: 'tarpit',
+    detail: 'Backup-hunting enumeration shape. Scored into the tarpit: responses now take minutes, byte-shaped like a dying nginx.' },
+  { ip: '190.73.20.11', method: 'POST', path: '/xmlrpc.php', reason: 'signature:sqlmap', score: 100, verdict: 'banned',
+    detail: 'sqlmap user-agent plus accumulated enumeration. Crossed the threshold: banned in nftables at layer 4. Further packets do not get TCP at all.', open: true },
+  { ip: '45.99.10.2', method: 'GET', path: '/.git/config', reason: 'enum:vcs-leak', score: 47, verdict: 'deny',
+    detail: 'Version-control leak probe. Same ghost 404 as everything else.' },
+  { ip: '103.75.190.28', method: 'GET', path: '/api/v1/users', reason: 'feed:firehol_level1', score: 71, verdict: 'deny',
+    detail: 'Source on the FireHOL level1 blocklist; scored before the first byte was even parsed.' },
+  { ip: '167.71.44.9', method: 'GET', path: '/server-status', reason: 'score>80', score: 95, verdict: 'banned',
+    detail: 'Repeat offender. The ban is a firewall drop: the edge stops existing for this source entirely.' },
+];
+---
+
+<section class="lgboard-wrap" aria-label="the decision log">
+  <h2 class="lgboard-h2">What the defender sees.</h2>
+  <p class="lgboard-lead">While the attacker collects identical 404s, every packet becomes a row in the decision log. Open one.</p>
+  <div class="lgboard" data-ui>
+    {
+      rows.map((r, i) => (
+        <div class={`lgrow ${r.open ? 'is-open' : ''}`} data-row>
+          <button type="button" class="lgrow-main" aria-expanded={r.open ? 'true' : 'false'}>
+            <span class="lgc lgc-ip">{r.ip}</span>
+            <code class="lgc lgc-req">{r.method} {r.path}</code>
+            <code class="lgc lgc-reason">{r.reason}</code>
+            <span class="lgc lgc-score">{r.score}</span>
+            <span class={`lgc lgc-verdict v-${r.verdict}`}>{r.verdict}</span>
+          </button>
+          <div class="lgrow-detail" hidden={!r.open}>
+            <p>{r.detail}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <figure class="lgboard-proof">
+    <img src="/media/panel-events.webp" alt="The Proxea control plane streaming live decisions: paths, scores, verdicts" width="1440" height="900" loading="lazy" />
+    <figcaption>The real control plane, replaying demo traffic. Not part of the open-source repo; it is one client of the documented control API.</figcaption>
+  </figure>
+  <figure class="lgboard-proof">
+    <img src="/media/panel-overview.webp" alt="Fleet overview in the control plane: edges, tenants and current scores" width="1440" height="1540" loading="lazy" />
+    <figcaption>The fleet view: edges reporting, scores accumulating, bans propagated to nftables.</figcaption>
+  </figure>
+</section>
+
+<script>
+  document.querySelectorAll('[data-row]').forEach((row) => {
+    const btn = row.querySelector('.lgrow-main');
+    btn.addEventListener('click', () => {
+      const isOpen = row.classList.contains('is-open');
+      document.querySelectorAll('[data-row]').forEach((r) => {
+        r.classList.remove('is-open');
+        r.querySelector('.lgrow-detail').hidden = true;
+        r.querySelector('.lgrow-main').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        row.classList.add('is-open');
+        row.querySelector('.lgrow-detail').hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // rows enter one after another, like a departure board updating
+  const rows = [...document.querySelectorAll('[data-row]')];
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    rows.forEach((r) => r.classList.add('lgrow-pre'));
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            const idx = rows.indexOf(e.target);
+            setTimeout(() => e.target.classList.add('lgrow-in'), (idx % 8) * 95);
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.1 },
+    );
+    rows.forEach((r) => io.observe(r));
+  }
+</script>
+
+<style>
+  .lgboard-wrap {
+    padding: 14vh 0 12vh;
+    overflow: hidden;
+  }
+  .lgboard-h2 {
+    margin: 0 0 14px;
+    padding: 0 22px;
+    font-size: 28px; font-weight: 500; letter-spacing: -0.01em;
+    color: var(--lg-ink);
+  }
+  .lgboard-lead {
+    margin: 0 0 44px;
+    padding: 0 22px;
+    max-width: 52ch;
+    font-size: 16.5px; line-height: 1.45;
+    color: var(--lg-body, #c2c6bb);
+  }
+  .lgboard-proof {
+    margin: 64px auto 0;
+    padding: 0 22px;
+    max-width: 1080px;
+  }
+  .lgboard-proof img {
+    display: block; width: 100%; height: auto;
+    border-radius: 6px;
+  }
+  .lgboard-proof figcaption {
+    margin-top: 14px;
+    font-size: 14px; line-height: 1.4;
+    color: var(--lg-muted);
+    max-width: 60ch;
+  }
+  .lgboard {
+    margin: 0 12px;
+    display: flex; flex-direction: column; gap: 4px;
+    /* first and last rows clipped by the section edges */
+    transform: translateY(-36px);
+    margin-bottom: -36px;
+  }
+  .lgrow {
+    background: var(--lg-surface);
+    border-radius: 4px;
+    transition: background-color .25s ease;
+  }
+  .lgrow-pre {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .5s ease-out, transform .5s ease-out, background-color .25s ease;
+  }
+  .lgrow-pre.lgrow-in {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lgrow-pre { opacity: 1; transform: none; transition: none; }
+  }
+  .lgrow-main {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 2fr 3fr 2.4fr 0.8fr 1fr;
+    align-items: center;
+    gap: 16px;
+    min-height: 72px;
+    padding: 0 22px;
+    background: transparent; border: 0; cursor: pointer;
+    font: inherit; text-align: left; color: inherit;
+  }
+  .lgc { font-size: clamp(15px, 1.6vw, 22px); color: #c9cdc2; }
+  code.lgc { background: none; padding: 0; }
+  .lgc-ip { font-variant-numeric: tabular-nums; color: var(--lg-muted); }
+  .lgc-req {
+    font-family: "JetBrains Mono", ui-monospace, monospace; /* taste-skill-ignore — tabular row data: paths, IPs, scores */
+    font-size: clamp(13px, 1.35vw, 18px);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .lgc-reason {
+    font-family: "JetBrains Mono", ui-monospace, monospace; /* taste-skill-ignore — tabular row data: paths, IPs, scores */
+    font-size: clamp(12px, 1.15vw, 15px); color: var(--lg-muted);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .lgc-score { font-variant-numeric: tabular-nums; text-align: right; }
+  .lgc-verdict {
+    justify-self: end;
+    font-size: clamp(12px, 1.1vw, 15px);
+    font-weight: 500;
+    padding: 4px 12px; border-radius: 3px;
+  }
+  .v-deny { background: rgba(224,108,91,.16); color: #e06c5b; }
+  .v-tarpit { background: rgba(217,164,65,.16); color: #d9a441; }
+  .v-banned { background: #e06c5b; color: #101614; }
+  .lgrow-detail {
+    padding: 0 22px 20px;
+  }
+  .lgrow-detail p {
+    margin: 0; max-width: 62ch;
+    font-size: 17px; line-height: 1.45;
+  }
+  .lgrow.is-open {
+    background: var(--lg-accent);
+  }
+  .lgrow.is-open .lgc,
+  .lgrow.is-open .lgc-ip,
+  .lgrow.is-open .lgc-reason { color: rgba(12,21,18,.85); }
+  .lgrow.is-open .lgc-req { color: var(--lg-accent-ink); }
+  .lgrow.is-open .v-banned { background: #101614; color: #e06c5b; }
+  .lgrow.is-open .lgrow-detail { color: var(--lg-accent-ink); }
+
+  @media (max-width: 720px) {
+    .lgrow-main {
+      grid-template-columns: 1.4fr 2fr 1fr;
+      min-height: 64px; padding: 0 14px;
+    }
+    .lgc-reason, .lgc-score { display: none; }
+    .lgboard { margin: 0 8px; }
+  }
+</style>

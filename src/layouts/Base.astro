@@ -14,20 +14,23 @@ interface Props {
 }
 
 const {
-  title = 'PROXEA — Edge defensivo',
-  description = 'Un solo edge defensivo para tus APIs y paneles. WAF, anti-bot y anti-DDoS sin administrar infraestructura.'
+  title = 'Proxea — the reverse proxy that isn\'t there',
+  description = 'Self-hosted defensive edge: byte-identical nginx 404 denials, L4 bans, OWASP CRS. No SaaS, no telemetry.'
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es" class="dark">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500&display=swap" rel="stylesheet" />
     <title>{title}</title>
   </head>
-  <body class="bg-background text-foreground min-h-screen">
+  <body class="bg-background text-foreground min-h-svh">
     <slot />
   </body>
 </html>

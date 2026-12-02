@@ -1,0 +1,235 @@
+---
+// TerminalDemo; the live thing. The visitor fires probes at the edge and
+// receives byte-identical nothing; a toggle reveals what the defender saw.
+// Vanilla JS, no framework; one fragment, real content, works everywhere.
+---
+
+<div class="pxterm" data-ui>
+  <div class="pxterm-bar">
+    <div class="pxterm-probes" role="group" aria-label="fire a probe">
+      <button type="button" class="pxt-chip" data-path="/.env">/.env</button>
+      <button type="button" class="pxt-chip" data-path="/wp-login.php">/wp-login.php</button>
+      <button type="button" class="pxt-chip" data-path="/backup.zip">/backup.zip</button>
+      <button type="button" class="pxt-chip" data-path="/search?q=1%27+OR+1%3D1">SQLi probe</button>
+    </div>
+    <div class="pxt-toggle" role="group" aria-label="point of view">
+      <button type="button" class="pxt-view is-on" data-view="attacker">attacker</button>
+      <button type="button" class="pxt-view" data-view="defender">defender</button>
+    </div>
+  </div>
+
+  <form class="pxt-inputrow">
+    <code class="pxt-prompt">$</code>
+    <input class="pxt-input" type="text" spellcheck="false" autocomplete="off"
+      placeholder="type any path: /admin, /.git/config, /server-status …" aria-label="path to probe" />
+    <button type="submit" class="pxt-fire">probe</button>
+  </form>
+
+  <div class="pxt-out" aria-live="polite"></div>
+
+  <div class="pxt-status">
+    <code class="pxt-count">0 probes fired</code>
+    <code class="pxt-sep">·</code>
+    <code class="pxt-distinct">distinct response bodies: <b>1</b></code>
+    <code class="pxt-ban" hidden>· connection: refused</code>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector('.pxterm');
+  if (root) {
+    const out = root.querySelector('.pxt-out');
+    const form = root.querySelector('.pxt-inputrow');
+    const input = root.querySelector('.pxt-input');
+    const countEl = root.querySelector('.pxt-count');
+    const distinctEl = root.querySelector('.pxt-distinct b');
+    const banEl = root.querySelector('.pxt-ban');
+    const viewBtns = [...root.querySelectorAll('.pxt-view')];
+    const chips = [...root.querySelectorAll('.pxt-chip')];
+
+    // the one true response; a stock nginx 404, byte-identical every time
+    const HASH = 'a4:39:8f:02';
+    const probes = [];
+    let score = 0;
+    let banned = false;
+    let view = 'attacker';
+
+    const intel = (path) => {
+      const p = path.toLowerCase();
+      if (p.includes('or 1=1') || p.includes('%27')) return { reason: 'waf:crs-942 sqli', pts: 55 };
+      if (p === '/.env') return { reason: 'honeypot: no legitimate client knows this path', pts: 40 };
+      if (p.includes('wp-login') || p.includes('wp-admin')) return { reason: 'canary:wp; planted bait', pts: 30 };
+      if (p.includes('backup') || p.includes('.zip') || p.includes('.git')) return { reason: 'enum:backup-hunt', pts: 25 };
+      if (p.includes('admin') || p.includes('server-status') || p.includes('actuator')) return { reason: 'enum:admin-surface', pts: 20 };
+      return { reason: 'enum404: path enumeration shape', pts: 10 };
+    };
+
+    const line = (cls, html) => {
+      const d = document.createElement('div');
+      d.className = 'pxt-line ' + cls;
+      const c = document.createElement('code');
+      c.innerHTML = html;
+      d.appendChild(c);
+      return d;
+    };
+
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    function render() {
+      out.innerHTML = '';
+      for (const pr of probes) {
+        out.appendChild(line('pxt-cmd', `<span class="pxt-dim">$</span> curl -si https://edge.example${esc(pr.path)}`));
+        if (view === 'attacker') {
+          if (pr.banned) {
+            out.appendChild(line('pxt-resp pxt-dead', `curl: (7) Failed to connect to edge.example; connection refused`));
+          } else {
+            out.appendChild(line('pxt-resp', `<span class="pxt-dim">HTTP/1.1 404 Not Found · Server: nginx · 146 bytes</span>`));
+            out.appendChild(line('pxt-hash', `body sha256 <span class="pxt-h">${HASH}</span> <span class="pxt-dim">· ${pr.ms}ms</span>`));
+          }
+        } else {
+          out.appendChild(line('pxt-resp', `<span class="pxt-verdict">${pr.banned ? 'drop' : 'deny'}</span> <span class="pxt-dim">→ ghost 404${pr.banned ? ' → nftables' : ''}</span>`));
+          out.appendChild(line('pxt-hash', `<span class="pxt-r">${esc(pr.reason)}</span> <span class="pxt-dim">· score +${pr.pts} → ${pr.total}</span>`));
+        }
+      }
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function fire(rawPath) {
+      let path = (rawPath || '').trim();
+      if (!path) return;
+      if (!path.startsWith('/')) path = '/' + path;
+      const { reason, pts } = intel(path);
+      const wasBanned = banned;
+      if (!banned) {
+        score += pts;
+        if (score >= 100) banned = true;
+      }
+      probes.push({ path, reason, pts, total: score, banned: wasBanned, ms: 18 + Math.floor(Math.random() * 55) });
+      countEl.textContent = `${probes.length} probe${probes.length === 1 ? '' : 's'} fired`;
+      if (banned) { banEl.hidden = false; reset.hidden = false; }
+      render();
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      fire(input.value);
+      input.value = '';
+      input.focus();
+    });
+    chips.forEach((c) => c.addEventListener('click', () => fire(c.dataset.path)));
+    viewBtns.forEach((b) => b.addEventListener('click', () => {
+      view = b.dataset.view;
+      viewBtns.forEach((x) => x.classList.toggle('is-on', x === b));
+      // slow crossfade; the signature move of this page
+      out.classList.add('pxt-fading');
+      setTimeout(() => { render(); out.classList.remove('pxt-fading'); }, 240);
+    }));
+
+    // after the ban, offer the reset (real edges don't forgive; demos do)
+    const reset = document.createElement('button');
+    reset.type = 'button';
+    reset.className = 'pxt-reset';
+    reset.textContent = 'reset demo';
+    reset.hidden = true;
+    reset.addEventListener('click', () => {
+      probes.length = 0; score = 0; banned = false;
+      banEl.hidden = true; reset.hidden = true;
+      countEl.textContent = '0 probes fired';
+      render();
+    });
+    root.querySelector('.pxt-status').appendChild(reset);
+
+    // seed the performance: two probes fire on a short stagger when the page
+    // opens — the terminal is live product, not a screenshot. score lands at
+    // 70, one or two visitor probes away from the ban escalation
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      fire('/.env');
+      fire('/wp-login.php');
+    } else {
+      setTimeout(() => fire('/.env'), 900);
+      setTimeout(() => fire('/wp-login.php'), 2100);
+    }
+  }
+</script>
+
+<style>
+  .pxterm {
+    background: #101614;
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: "JetBrains Mono", ui-monospace, monospace; /* taste-skill-ignore — real terminal surface */
+    font-size: 13px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .pxterm-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: #1f2725;
+  }
+  .pxterm-probes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pxt-chip {
+    font-family: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif;
+    font-size: 12.5px; color: #b7bcb2;
+    background: rgba(227,226,218,.07); border: 0;
+    border-radius: 4px; padding: 4px 9px; cursor: pointer;
+    transition: color .15s, background .15s;
+  }
+  .pxt-chip:hover { color: #e3e2da; background: rgba(227,226,218,.13); }
+  .pxt-toggle { display: flex; border-radius: 4px; overflow: hidden; background: rgba(227,226,218,.07); }
+  .pxt-view {
+    font-family: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: 12.5px; padding: 4px 10px; cursor: pointer;
+    background: transparent; color: #8e948d; border: 0;
+  }
+  .pxt-view.is-on { background: #34d399; color: #0c1512; font-weight: 500; }
+  .pxt-inputrow {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px; background: rgba(227,226,218,.04);
+  }
+  .pxt-prompt { color: #34d399; }
+  .pxt-input {
+    flex: 1; background: transparent; border: 0; outline: none;
+    color: #e3e2da; font: inherit;
+  }
+  .pxt-input::placeholder { color: #5a625c; }
+  .pxt-fire {
+    font-family: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: 12.5px; padding: 3px 10px;
+    background: #34d399; color: #0c1512; border: 0; border-radius: 4px;
+    cursor: pointer; font-weight: 500;
+  }
+  .pxt-out {
+    height: 300px; overflow-y: auto; padding: 12px 14px;
+    transition: opacity .24s ease;
+  }
+  .pxt-out.pxt-fading { opacity: 0; }
+  .pxt-line { white-space: pre-wrap; word-break: break-all; }
+  .pxt-line code { font: inherit; color: inherit; background: none; padding: 0; }
+  .pxt-cmd { color: #e3e2da; margin-top: 10px; }
+  .pxt-cmd:first-child { margin-top: 0; }
+  .pxt-resp { color: #b7bcb2; }
+  .pxt-dead { color: #e06c5b; }
+  .pxt-hash { margin-bottom: 2px; }
+  .pxt-h { color: #34d399; }
+  .pxt-r { color: #d9a441; }
+  .pxt-dim { color: #5a625c; }
+  .pxt-verdict { color: #e06c5b; font-weight: 500; }
+  .pxt-status {
+    display: flex; gap: 8px; align-items: center;
+    padding: 10px 14px; background: #1f2725;
+    color: #8e948d; font-size: 12px;
+  }
+  .pxt-distinct b { color: #34d399; font-weight: 500; }
+  .pxt-ban { color: #e06c5b; }
+  .pxt-reset {
+    margin-left: auto; font-family: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: 12.5px;
+    background: rgba(227,226,218,.09); color: #b7bcb2;
+    border: 0; border-radius: 4px;
+    padding: 3px 10px; cursor: pointer;
+  }
+  .pxt-reset:hover { color: #e3e2da; background: rgba(227,226,218,.16); }
+  @media (prefers-reduced-motion: reduce) {
+    .pxt-out { transition: none; }
+  }
+</style>
