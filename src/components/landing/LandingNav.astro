@@ -1,0 +1,66 @@
+---
+// Nav — the persistent frame. Quiet, sticky, one row: brand left,
+// orientation links center-right, the one action at the end.
+---
+
+<header class="lgnav">
+  <div class="lgnav-inner">
+    <a class="lgnav-brand" href="/" aria-label="proxea home">
+      <svg width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path fill="#34d399" fill-rule="evenodd" d="M13 8h12.6c6.5.5 12.4 4.6 12.4 10s-5.9 9.5-12.4 10H25v12H13V8Zm12 5v10h.6c3.4-.2 5.4-2.4 5.4-5s-2-4.8-5.4-5H25Z" />
+      </svg>
+      <span class="lgnav-word">proxea</span>
+    </a>
+    <nav class="lgnav-links" aria-label="principal">
+      <a href="/docs">Docs</a>
+      <a href="https://github.com/proxea/proxea">GitHub</a>
+      <a href="/status" class="lgnav-opt">Status</a>
+    </nav>
+    <a class="lgnav-cta" href="/docs/01-quickstart">Self-host it</a>
+  </div>
+</header>
+
+<style>
+  .lgnav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(22, 28, 26, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(227, 226, 218, 0.07);
+  }
+  .lgnav-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px);
+    height: 58px;
+    display: flex; align-items: center; gap: 28px;
+  }
+  .lgnav-brand {
+    display: flex; align-items: center; gap: 8px;
+    text-decoration: none;
+  }
+  .lgnav-word {
+    font-size: 17px; font-weight: 500; letter-spacing: -0.01em;
+    color: var(--lg-ink);
+  }
+  .lgnav-links {
+    display: flex; align-items: center; gap: 24px;
+    margin-left: auto;
+  }
+  .lgnav-links a {
+    color: var(--lg-muted); text-decoration: none; font-size: 14.5px;
+    transition: color .15s;
+  }
+  .lgnav-links a:hover { color: var(--lg-ink); }
+  .lgnav-cta {
+    background: var(--lg-accent); color: var(--lg-accent-ink);
+    font-weight: 500; font-size: 14px;
+    padding: 7px 14px; border-radius: 4px;
+    text-decoration: none;
+    transition: filter .15s;
+  }
+  .lgnav-cta:hover { filter: brightness(1.1); }
+  @media (max-width: 640px) {
+    .lgnav-opt { display: none; }
+    .lgnav-links { gap: 18px; }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import LandingNav from '../components/landing/LandingNav.astro';
 import LandingHero from '../components/landing/LandingHero.astro';
 import ProofRunOn from '../components/landing/ProofRunOn.astro';
 import HowItWorks from '../components/landing/HowItWorks.astro';
@@ -14,6 +15,7 @@ import LandingFooter from '../components/landing/LandingFooter.astro';
   description="Self-hosted defensive edge. Every denial is byte-identical to a stock nginx 404 — attackers learn nothing, defenders see everything."
 >
   <div class="lg-page">
+    <LandingNav />
     <LandingHero />
     <ProofRunOn />
     <HowItWorks />

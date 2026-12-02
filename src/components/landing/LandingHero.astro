@@ -5,14 +5,7 @@ import TerminalDemo from './TerminalDemo.astro';
 ---
 
 <section class="lghero">
-  <div class="lg-axis">
-    <div class="lg-brandrow lg-casc">
-      <svg class="lg-mark" width="30" height="30" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <path fill="#34d399" fill-rule="evenodd" d="M13 8h12.6c6.5.5 12.4 4.6 12.4 10s-5.9 9.5-12.4 10H25v12H13V8Zm12 5v10h.6c3.4-.2 5.4-2.4 5.4-5s-2-4.8-5.4-5H25Z" />
-      </svg>
-      <span class="lg-wordmark">proxea</span>
-    </div>
-
+  <div class="lghero-grid">
     <div class="lg-col">
       <h1 class="lg-h1 lg-casc">The reverse proxy<br />that isn't there.</h1>
       <p class="lg-sub lg-casc">
@@ -23,8 +16,8 @@ import TerminalDemo from './TerminalDemo.astro';
       <div class="lg-actions lg-casc">
         <a class="lg-btn" href="/docs/01-quickstart">Self-host it</a>
         <a class="lg-textlink" href="https://github.com/proxea/proxea">GitHub →</a>
-        <a class="lg-textlink" href="/docs">Docs →</a>
       </div>
+      <p class="lg-note lg-casc">Try the terminal — every probe comes back with the same nothing.</p>
     </div>
 
     <div class="lg-demo lg-casc">
@@ -50,8 +43,6 @@ import TerminalDemo from './TerminalDemo.astro';
 <style>
   .lghero {
     position: relative;
-    min-height: 100svh;
-    padding-bottom: 120px;
   }
   .lg-casc { }
   .lg-pre {
@@ -66,34 +57,28 @@ import TerminalDemo from './TerminalDemo.astro';
   @media (prefers-reduced-motion: reduce) {
     .lg-pre { opacity: 1; transform: none; transition: none; }
   }
-  .lg-axis {
-    margin-left: 27%;
-    padding-right: 24px;
-  }
-  .lg-brandrow {
-    display: flex; align-items: center; gap: 10px;
-    margin-top: 44px;
-  }
-  .lg-mark { display: block; }
-  .lg-wordmark {
-    font-size: 19px; font-weight: 500; letter-spacing: -0.01em;
-    color: var(--lg-ink);
+  .lghero-grid {
+    max-width: 1200px; margin: 0 auto;
+    padding: clamp(48px, 8vh, 88px) clamp(20px, 4vw, 40px) clamp(40px, 6vh, 64px);
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(36px, 5vw, 72px);
+    align-items: center;
   }
   .lg-col {
-    width: 460px; max-width: 100%;
-    margin-top: clamp(64px, 11vh, 120px);
+    max-width: 470px;
   }
   .lg-h1 {
-    font-size: clamp(34px, 4vw, 44px); font-weight: 500; line-height: 1.12;
-    letter-spacing: -0.01em; color: var(--lg-ink);
+    font-size: clamp(36px, 4.2vw, 52px); font-weight: 500; line-height: 1.08;
+    letter-spacing: -0.02em; color: var(--lg-ink);
     margin: 0;
   }
   .lg-sub {
-    margin-top: 18px;
+    margin-top: 20px;
     font-size: 16.5px; line-height: 1.5; color: var(--lg-body, #c2c6bb);
   }
   .lg-actions {
-    margin-top: 28px;
+    margin-top: 30px;
     display: flex; align-items: center; gap: 20px;
   }
   .lg-btn {
@@ -109,16 +94,19 @@ import TerminalDemo from './TerminalDemo.astro';
     color: var(--lg-muted); font-size: 15px; text-decoration: none;
   }
   .lg-textlink:hover { color: var(--lg-ink); }
+  .lg-note {
+    margin-top: 26px;
+    font-size: 13.5px; color: var(--lg-muted);
+  }
   .lg-demo {
-    margin-top: clamp(44px, 7vh, 76px);
-    width: min(720px, 100%);
+    min-width: 0;
   }
 
-  @media (max-width: 720px) {
-    .lg-axis { margin-left: 24px; padding-right: 24px; }
-    .lg-brandrow { margin-top: 28px; }
-    .lg-col { margin-top: 8vh; }
-    .lg-docslink { top: 28px; right: 24px; }
-    .lg-demo { width: 100%; }
+  @media (max-width: 920px) {
+    .lghero-grid {
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+    .lg-col { max-width: 560px; }
   }
 </style>

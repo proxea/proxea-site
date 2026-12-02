@@ -100,8 +100,8 @@ const bands = [
     width: 100%;
     display: flex; align-items: center; justify-content: space-between;
     gap: 32px;
-    padding: 34px 24px;
-    max-width: 1280px; margin: 0 auto;
+    padding: 34px clamp(20px, 4vw, 40px);
+    max-width: 1200px; margin: 0 auto;
   }
   .lgband-sentence {
     margin: 0;
@@ -120,8 +120,8 @@ const bands = [
   /* tones when on; flat fields, one per band, no gradients */
   .lgbands-h2 {
     margin: 0 auto;
-    padding: 60px 24px 8px;
-    max-width: 1280px;
+    padding: 60px clamp(20px, 4vw, 40px) 8px;
+    max-width: 1200px;
     font-size: 20px; font-weight: 500; letter-spacing: -0.01em;
     color: var(--lg-body, #c2c6bb);
   }
