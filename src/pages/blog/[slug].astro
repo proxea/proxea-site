@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import LandingNav from '../../components/landing/LandingNav.astro';
+import LandingFooter from '../../components/landing/LandingFooter.astro';
+import { getPosts } from '../../lib/blog';
+
+export function getStaticPaths() {
+  return getPosts().map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+}
+
+const { post } = Astro.props;
+---
+
+<Base title={`Proxea — ${post.title}`} description={post.excerpt || post.title}>
+  <div class="lg-page">
+    <LandingNav />
+    <main class="lgdoc">
+      <a href="/blog" class="lgdoc-back">← all posts</a>
+      <article class="lgdoc-prose">
+        <Fragment set:html={post.html} />
+      </article>
+    </main>
+    <LandingFooter />
+  </div>
+</Base>
+
+<style>
+  .lg-page {
+    background: var(--lg-bg);
+    color: var(--lg-ink);
+    font-family: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100svh;
+    display: flex; flex-direction: column;
+  }
+  .lgdoc {
+    flex: 1;
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    padding: clamp(40px, 6vh, 64px) clamp(20px, 4vw, 40px) 10vh;
+  }
+  .lgdoc-back {
+    color: var(--lg-muted); text-decoration: none; font-size: 14px;
+  }
+  .lgdoc-back:hover { color: var(--lg-ink); }
+  .lgdoc-prose {
+    margin-top: 28px;
+    max-width: 730px;
+  }
+</style>
+
+<style is:global>
+  .lgdoc-prose { color: var(--lg-body, #c2c6bb); line-height: 1.7; font-size: 16px; }
+  .lgdoc-prose h1 {
+    font-size: clamp(30px, 3.4vw, 40px); font-weight: 500; letter-spacing: -0.02em;
+    color: var(--lg-ink); margin: 0 0 1.4rem; line-height: 1.12;
+  }
+  .lgdoc-prose h2 {
+    font-size: 24px; font-weight: 500; letter-spacing: -0.01em;
+    color: var(--lg-ink); margin: 2.6rem 0 0.8rem;
+  }
+  .lgdoc-prose h3 {
+    font-size: 18.5px; font-weight: 500;
+    color: var(--lg-ink); margin: 2rem 0 0.6rem;
+  }
+  .lgdoc-prose p { margin: 0.9rem 0; }
+  .lgdoc-prose a { color: var(--lg-accent); text-decoration: none; }
+  .lgdoc-prose a:hover { text-decoration: underline; }
+  .lgdoc-prose strong { color: var(--lg-ink); font-weight: 500; }
+  .lgdoc-prose em { color: var(--lg-body, #c2c6bb); }
+  .lgdoc-prose ul, .lgdoc-prose ol { margin: 0.9rem 0 0.9rem 1.3rem; display: grid; gap: 0.4rem; }
+  .lgdoc-prose ul { list-style: none; padding: 0; }
+  .lgdoc-prose ul li::before { content: '—'; color: var(--lg-accent); margin-right: 0.6rem; }
+  .lgdoc-prose ol { list-style: decimal; }
+  .lgdoc-prose code {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.85em;
+    background: rgba(52, 211, 153, 0.08);
+    color: var(--lg-accent);
+    padding: 0.15em 0.4em; border-radius: 4px;
+  }
+  .lgdoc-prose pre {
+    background: #101614;
+    border-radius: 6px;
+    padding: 16px 18px;
+    overflow-x: auto;
+    margin: 1.2rem 0;
+  }
+  .lgdoc-prose pre code {
+    background: none; padding: 0; color: #b7bcb2;
+    font-size: 13.5px; line-height: 1.55;
+  }
+  .lgdoc-prose table {
+    width: 100%; border-collapse: collapse;
+    margin: 1.2rem 0; font-size: 0.92em;
+  }
+  .lgdoc-prose th, .lgdoc-prose td {
+    border-bottom: 1px solid rgba(227, 226, 218, 0.09);
+    padding: 0.55rem 0.8rem; text-align: left;
+  }
+  .lgdoc-prose th { color: var(--lg-ink); font-weight: 500; }
+  .lgdoc-prose blockquote {
+    border-left: 2px solid var(--lg-accent);
+    padding-left: 1rem; margin: 1.2rem 0;
+    color: var(--lg-muted);
+  }
+  .lgdoc-prose hr { border: none; border-top: 1px solid rgba(227, 226, 218, 0.09); margin: 2rem 0; }
+</style>

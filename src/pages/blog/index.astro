@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import LandingNav from '../../components/landing/LandingNav.astro';
+import LandingFooter from '../../components/landing/LandingFooter.astro';
+import { getPosts } from '../../lib/blog';
+
+const posts = getPosts();
+---
+
+<Base
+  title="Proxea — Blog"
+  description="Engineering notes from building a defensive edge that isn't there."
+>
+  <div class="lg-page">
+    <LandingNav />
+    <main class="lgdocs">
+      <h1 class="lgdocs-h1">Blog.</h1>
+      <p class="lgdocs-lead">
+        Engineering notes from building a defensive edge that isn't there.
+      </p>
+      <ul class="lgdocs-list">
+        {posts.map((p) => (
+          <li>
+            <a class="lgdocs-item" href={`/blog/${p.slug}`}>
+              <span class="lgdocs-item-main">
+                <span class="lgblog-title">{p.title}</span>
+                {p.excerpt && <span class="lgblog-excerpt">{p.excerpt}</span>}
+              </span>
+              <span class="lgblog-date">{p.date}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </main>
+    <LandingFooter />
+  </div>
+</Base>
+
+<style>
+  .lg-page {
+    background: var(--lg-bg);
+    color: var(--lg-ink);
+    font-family: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100svh;
+    display: flex; flex-direction: column;
+  }
+  .lgdocs {
+    flex: 1;
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    padding: clamp(48px, 8vh, 88px) clamp(20px, 4vw, 40px) 10vh;
+  }
+  .lgdocs-h1 {
+    margin: 0;
+    font-size: clamp(36px, 4.2vw, 52px); font-weight: 500;
+    letter-spacing: -0.02em; line-height: 1.08;
+  }
+  .lgdocs-lead {
+    margin: 18px 0 48px;
+    max-width: 56ch;
+    font-size: 16.5px; line-height: 1.5; color: var(--lg-body, #c2c6bb);
+  }
+  .lgdocs-list {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: 4px;
+    max-width: 860px;
+  }
+  .lgdocs-item {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(227, 226, 218, 0.08);
+    text-decoration: none; color: inherit;
+  }
+  .lgdocs-item:hover .lgblog-title { color: var(--lg-accent); }
+  .lgdocs-item-main {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .lgblog-title {
+    font-size: 19px; font-weight: 500; color: var(--lg-ink);
+    letter-spacing: -0.01em; line-height: 1.3;
+    transition: color 0.15s ease;
+  }
+  .lgblog-excerpt {
+    font-size: 14.5px; color: var(--lg-muted); line-height: 1.5;
+    max-width: 60ch;
+  }
+  .lgblog-date {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 12.5px; color: var(--lg-muted); white-space: nowrap;
+  }
+</style>
