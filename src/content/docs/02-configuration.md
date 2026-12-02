@@ -29,7 +29,7 @@ Resolution order: prefix routes first, then Host matching (apex ↔ www equivale
 Two deployment styles:
 
 - **Behind nginx (recommended):** nginx terminates TLS, edge sees plain HTTP on loopback. Best fingerprint parity — a real nginx is what the internet talks to.
-- **Direct with ACME:** the `acme:` block enables on-demand Let's Encrypt for provisioned vhosts (`autocert`, http-01 on :80, TLS on :443). The HostPolicy only allows exact provisioned domains — arbitrary SNI never triggers issuance. Note the Go TLS stack differs subtly from nginx; see [limitations](05-limitations).
+- **Direct with ACME:** the `acme:` block enables on-demand Let's Encrypt for provisioned vhosts (`autocert`, http-01 on :80, TLS on :443). The HostPolicy only allows exact provisioned domains — arbitrary SNI never triggers issuance. Note the Go TLS stack differs subtly from nginx; see [limitations](04-limitations).
 
 ## The defensive pipeline
 
