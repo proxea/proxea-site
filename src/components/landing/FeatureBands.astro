@@ -1,52 +1,54 @@
 ---
 // Features; sentences with switches. Each capability IS literally a
 // switch in edge.yaml, so the page lets you flip them. All on at load.
+// Bento mosaic: the flagship capability gets the big tile, the rest
+// arrange around it — varied sizes kill the linear rhythm.
 const bands = [
   {
     sentence: 'Answer every probe with the exact same nothing.',
     consequence: 'byte-identical 404, zero product signature',
-    on: true, tone: 'a',
+    on: true, tone: 'a', span: 'big',
+    artifact: 'HTTP/1.1 404 Not Found\nServer: nginx\nContent-Length: 153\n\n— identical bytes for /wp-login.php,\n  /.env, /admin, /server-status,\n  everything.',
   },
   {
     sentence: 'Ban attackers at layer 4, not in HTTP.',
     consequence: 'nftables drop. No 403 page, no retry surface',
-    on: true, tone: 'b',
+    on: true, tone: 'b', span: 'sm',
   },
   {
     sentence: 'Detect everything with the full OWASP CRS.',
     consequence: 'CRS v4 compiled in, virtual patching without restarts',
-    on: true, tone: 'c',
+    on: true, tone: 'c', span: 'sm',
   },
   {
     sentence: 'Trap scanners in honeypots and canaries.',
-    consequence: 'zero false positives. No legitimate client can know they exist',
-    on: true, tone: 'd',
+    consequence: 'zero false positives — no legitimate client can know they exist',
+    on: true, tone: 'd', span: 'md',
   },
   {
     sentence: 'Waste their time in a ghost tarpit.',
-    consequence: 'slow as a dying nginx. Looks like nothing, costs them hours',
-    on: true, tone: 'a',
+    consequence: 'slow as a dying nginx — looks like nothing, costs them hours',
+    on: true, tone: 'a', span: 'md2',
   },
 ];
 ---
 
 <section class="lgbands" aria-label="capabilities">
   <h2 class="lgbands-h2">Each of these is one switch in edge.yaml.</h2>
-  {
-    bands.map((b) => (
-      <div class={`lgband tone-${b.tone} ${b.on ? 'is-on' : ''}`} data-band>
-        <div class="lgband-inner">
-          <div class="lgband-text">
-            <p class="lgband-sentence">{b.sentence}</p>
-            <p class="lgband-cons" hidden={!b.on}>{b.consequence}</p>
-          </div>
+  <div class="lgbento">
+    {
+      bands.map((b) => (
+        <div class={`lgtile span-${b.span} tone-${b.tone} ${b.on ? 'is-on' : ''}`} data-band>
           <button type="button" class="lgswitch" role="switch" aria-checked={b.on} aria-label={b.sentence}>
             <span class="lgswitch-knob" />
           </button>
+          {b.artifact && <pre class="lgtile-artifact" aria-hidden="true">{b.artifact}</pre>}
+          <p class="lgband-sentence">{b.sentence}</p>
+          <p class="lgband-cons" hidden={!b.on}>{b.consequence}</p>
         </div>
-      </div>
-    ))
-  }
+      ))
+    }
+  </div>
 </section>
 
 <script>
@@ -64,7 +66,7 @@ const bands = [
     });
   });
 
-  // the page configures itself: bands start dark and each switch flips on
+  // the page configures itself: tiles start dark and each switch flips on
   // as it scrolls into view — capabilities as switches, literally performed
   if (!reduceMotion && 'IntersectionObserver' in window) {
     const flip = (band, on) => {
@@ -90,60 +92,98 @@ const bands = [
 </script>
 
 <style>
-  .lgband {
-    min-height: 20vh;
-    display: flex; align-items: center;
-    transition: background-color .3s ease;
-    background: transparent;
+  .lgbands {
+    padding: 2vh 0 11vh;
   }
-  .lgband-inner {
-    width: 100%;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 32px;
-    padding: 34px clamp(20px, 4vw, 40px);
-    max-width: 1200px; margin: 0 auto;
+  .lgbento {
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px);
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: minmax(150px, auto);
+    gap: 14px;
+  }
+  .lgtile {
+    position: relative;
+    border-radius: 10px;
+    padding: 24px 26px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    min-height: 150px;
+    overflow: hidden;
+    transition: background-color .3s ease;
+    background: var(--lg-surface);
+    color: var(--lg-muted);
+  }
+  .span-big { grid-column: span 4; grid-row: span 2; }
+  .span-sm { grid-column: span 2; }
+  .span-md { grid-column: span 3; }
+  .span-md2 { grid-column: span 3; }
+
+  .lgtile-artifact {
+    margin: 0 0 auto;
+    padding-bottom: 26px;
+    align-self: flex-start;
+    font-family: "JetBrains Mono", ui-monospace, monospace; /* taste-skill-ignore — spec sheet de la respuesta http */
+    font-size: 11.5px; line-height: 1.55;
+    letter-spacing: 0;
+    color: rgba(12, 21, 18, 0.58);
+    white-space: pre-wrap;
+    max-width: 75%;
   }
   .lgband-sentence {
     margin: 0;
-    font-size: clamp(24px, 3.2vw, 44px);
-    font-weight: 400; letter-spacing: -0.02em; line-height: 1.1;
-    color: var(--lg-muted);
+    font-weight: 400; letter-spacing: -0.02em; line-height: 1.12;
     transition: color .3s ease;
+  }
+  .span-big .lgband-sentence {
+    font-size: clamp(26px, 3vw, 40px);
+    max-width: 16ch;
+  }
+  .span-sm .lgband-sentence {
+    font-size: clamp(17px, 1.55vw, 21px);
+    max-width: 18ch;
+  }
+  .span-md .lgband-sentence,
+  .span-md2 .lgband-sentence {
+    font-size: clamp(19px, 1.9vw, 25px);
     max-width: 20ch;
   }
   .lgband-cons {
-    margin: 12px 0 0;
-    font-size: 17px; line-height: 1.4;
+    margin: 10px 0 0;
+    font-size: 14.5px; line-height: 1.4;
   }
-  .lgband.is-on .lgband-sentence { color: inherit; }
+  .span-big .lgband-cons { font-size: 16.5px; }
+  .lgtile.is-on .lgband-sentence { color: inherit; }
 
-  /* tones when on; flat fields, one per band, no gradients */
+  /* tones when on; flat fields, one per tile, no gradients */
   .lgbands-h2 {
     margin: 0 auto;
-    padding: 36px clamp(20px, 4vw, 40px) 24px;
+    padding: 0 clamp(20px, 4vw, 40px) 26px;
     max-width: 1200px;
     font-size: 20px; font-weight: 500; letter-spacing: -0.01em;
     color: var(--lg-body, #c2c6bb);
   }
-  .lgband.is-on.tone-a { background: var(--lg-accent); color: var(--lg-accent-ink); }
-  .lgband.is-on.tone-b { background: #0a5c41; color: #f0faf5; }
-  .lgband.is-on.tone-c { background: var(--lg-surface-2); color: var(--lg-ink); }
-  .lgband.is-on.tone-d { background: #e3e2da; color: #161c1a; }
+  .lgtile.is-on.tone-a { background: var(--lg-accent); color: var(--lg-accent-ink); }
+  .lgtile.is-on.tone-b { background: #0a5c41; color: #f0faf5; }
+  .lgtile.is-on.tone-c { background: var(--lg-surface-2); color: var(--lg-ink); }
+  .lgtile.is-on.tone-d { background: #e3e2da; color: #161c1a; }
   .tone-a .lgband-cons, .tone-d .lgband-cons { color: rgba(12,21,18,.78); }
   .tone-b .lgband-cons { color: rgba(240,250,245,.82); }
   .tone-c .lgband-cons { color: rgba(232,245,238,.78); }
 
   .lgswitch {
-    flex-shrink: 0;
+    position: absolute; top: 20px; right: 22px;
     width: 2.4em; height: 1.3em;
-    font-size: 30px;
+    font-size: 20px;
     border-radius: 999px;
     border: 0; cursor: pointer;
     background: rgba(142,148,141,.35);
-    position: relative;
     transition: background-color .2s ease;
     padding: 0;
+    z-index: 1;
   }
+  .span-big .lgswitch { font-size: 24px; }
   .lgswitch-knob {
     position: absolute; top: .15em; left: .15em;
     width: 1em; height: 1em; border-radius: 50%;
@@ -151,16 +191,20 @@ const bands = [
     transition: transform .2s ease;
     display: block;
   }
-  .lgband.is-on .lgswitch { background: rgba(12,21,18,.45); }
-  .lgband.is-on .lgswitch-knob { transform: translateX(1.1em); }
+  .lgtile.is-on .lgswitch { background: rgba(12,21,18,.45); }
+  /* en tiles oscuros el track oscuro desaparece — va claro */
+  .lgtile.is-on.tone-b .lgswitch,
+  .lgtile.is-on.tone-c .lgswitch { background: rgba(227,226,218,.28); }
+  .lgtile.is-on .lgswitch-knob { transform: translateX(1.1em); }
   .lgswitch:focus-visible { outline: 2px solid var(--lg-ink); outline-offset: 3px; }
 
-  @media (max-width: 720px) {
-    .lgband { min-height: 132px; }
-    .lgband-sentence { font-size: 22px; max-width: 88%; }
-    .lgswitch { font-size: 24px; }
+  @media (max-width: 900px) {
+    .lgbento { grid-template-columns: 1fr; }
+    .span-big, .span-sm, .span-md, .span-md2 { grid-column: 1; grid-row: auto; }
+    .lgtile { min-height: 132px; }
+    .span-big .lgband-sentence { font-size: 24px; max-width: 88%; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .lgband, .lgband-sentence, .lgswitch, .lgswitch-knob { transition: none; }
+    .lgtile, .lgband-sentence, .lgswitch, .lgswitch-knob { transition: none; }
   }
 </style>
