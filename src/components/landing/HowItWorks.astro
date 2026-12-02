@@ -72,10 +72,17 @@ bytes. denied and non-existent are indistinguishable. that's the point.</pre>
     font-size: 28px; font-weight: 500; letter-spacing: -0.01em;
     color: var(--lg-ink); margin: 0 0 56px;
   }
-  .lghiw-exchange { margin-bottom: 88px; max-width: 560px; }
+  .lghiw-exchange {
+    margin-bottom: 88px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 32px;
+    align-items: start;
+  }
   .lghiw-step {
+    grid-column: 1 / -1;
     font-size: 20px; font-weight: 500; color: var(--lg-ink);
-    margin: 0 0 16px;
+    margin: 0 0 4px;
   }
   .lgcode {
     position: relative;
@@ -95,11 +102,11 @@ bytes. denied and non-existent are indistinguishable. that's the point.</pre>
   }
   .lgcopy:hover { background: rgba(142,148,141,.35); }
   .lghiw-response {
-    margin: 14px 0 0 56px;
+    /* la respuesta baja un paso: conversación, no espejo */
+    margin: 36px 0 0;
   }
   .lghiw-wide {
-    margin-left: 0;
-    max-width: 760px;
+    margin-top: 0;
   }
   .lgterm-sm {
     margin: 0;
@@ -110,6 +117,7 @@ bytes. denied and non-existent are indistinguishable. that's the point.</pre>
   }
   .lgterm-sm b { color: var(--lg-accent); font-weight: 500; }
   @media (max-width: 720px) {
-    .lghiw-response { margin-left: 0; }
+    .lghiw-exchange { grid-template-columns: 1fr; margin-bottom: 64px; }
+    .lghiw-response, .lghiw-wide { margin: 6px 0 0; }
   }
 </style>
