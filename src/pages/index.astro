@@ -17,8 +17,11 @@ import LandingFooter from '../components/landing/LandingFooter.astro';
   <div class="lg-page">
     <LandingNav />
     <LandingHero />
+    <hr class="lg-sep" />
     <ProofRunOn />
+    <hr class="lg-sep" />
     <HowItWorks />
+    <hr class="lg-sep" />
     <FeatureBands />
     <DecisionBoard />
     <CtaFirst />
@@ -54,6 +57,11 @@ import LandingFooter from '../components/landing/LandingFooter.astro';
     color: var(--lg-ink);
     font-family: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
+  }
+  :global(.lg-sep) {
+    border: 0; margin: 0;
+    height: 1px;
+    background: rgba(227, 226, 218, 0.08);
   }
   :global(.lg-reveal) {
     opacity: 0;
