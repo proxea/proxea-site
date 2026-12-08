@@ -1,0 +1,336 @@
+---
+import Base from '../layouts/Base.astro';
+import LandingNav from '../components/landing/LandingNav.astro';
+import LandingFooter from '../components/landing/LandingFooter.astro';
+---
+
+<Base
+  title="Anti-crawler defense, installed and operated — Proxea Services"
+  description="AI crawlers and scanners cost you real money every month. I deploy and operate proxea on your infrastructure — you own everything, no SaaS dependency, no per-request pricing."
+>
+  <div class="lg-page">
+    <LandingNav />
+
+    <section class="sv-hero">
+      <p class="sv-kicker">services</p>
+      <h1 class="sv-h1">You stop paying for crawlers.<br />I make sure of it.</h1>
+      <p class="sv-sub">
+        Cloudflare's bot management starts at enterprise pricing. Building it yourself takes weeks you don't have.
+        There's a third option: a defensive edge installed on your own server, tuned to your traffic,
+        owned by you — with someone accountable for it working.
+      </p>
+    </section>
+
+    <section class="sv-tiers">
+      <div class="sv-tier">
+        <div class="sv-tier-head">
+          <h2>The Audit</h2>
+          <div class="sv-price">Free</div>
+        </div>
+        <p class="sv-tier-tag">Know your number.</p>
+        <ul>
+          <li>You send me a slice of your access logs (or point me at them)</li>
+          <li>Written report within 48 hours: which crawlers hit you, what they cost, which ignore your robots.txt</li>
+          <li>Honest verdict — including "you don't need me" if that's the truth</li>
+        </ul>
+        <a class="sv-btn-secondary" href="mailto:hello@proxea.dev?subject=Crawler%20cost%20audit">Request the audit</a>
+        <p class="sv-tier-note">Or try the instant self-service version: <a href="/analyze">the analyzer</a>.</p>
+      </div>
+
+      <div class="sv-tier sv-tier-main">
+        <div class="sv-tier-head">
+          <h2>The Setup</h2>
+          <div class="sv-price">$400–800 <span>once</span></div>
+        </div>
+        <p class="sv-tier-tag">Defense deployed on your infrastructure, in days.</p>
+        <ul>
+          <li>proxea deployed in front of your app — byte-invisible denials, behavior scoring, honeypot traps, firewall-level bans</li>
+          <li>CrowdSec integrated alongside as a second layer, where it fits</li>
+          <li>Tuned against your real traffic with observe-mode first — nothing breaks for legitimate users</li>
+          <li>Verification session together: you attack your own edge and watch it respond</li>
+          <li>Everything documented, everything yours — the software is Apache-2.0, the config is on your server, no dependency on me</li>
+        </ul>
+        <a class="sv-btn-primary" href="mailto:hello@proxea.dev?subject=Anti-crawler%20setup">Start the conversation →</a>
+      </div>
+
+      <div class="sv-tier">
+        <div class="sv-tier-head">
+          <h2>The Watch</h2>
+          <div class="sv-price">$75–150<span>/mo</span></div>
+        </div>
+        <p class="sv-tier-tag">Someone accountable, every month.</p>
+        <ul>
+          <li>Monthly report: what attacked you, what was blocked, what you saved in bandwidth</li>
+          <li>Rule and honeypot updates as crawler behavior shifts</li>
+          <li>Incident response when something new shows up</li>
+          <li>Cancel anytime — everything keeps running without me</li>
+        </ul>
+        <a class="sv-btn-secondary" href="mailto:hello@proxea.dev?subject=The%20Watch%20retainer">Ask about the retainer</a>
+      </div>
+    </section>
+
+    <section class="sv-proof">
+      <h2>Why believe any of this</h2>
+      <div class="sv-proof-grid">
+        <div>
+          <h3>The software is public and verifiable</h3>
+          <p>
+            proxea is open source — every claim is testable. The demo video is real CI-recorded footage of a live attack:
+            26 seconds from first probe to firewall ban, with the nftables evidence captured in the same run.
+          </p>
+        </div>
+        <div>
+          <h3>You attack it before you pay</h3>
+          <p>
+            The verification session is part of the setup: you scan, enumerate and probe your own edge and watch the
+            escalation live. If you can find the defenses, you don't pay. Nobody has found them yet — the denials are
+            byte-identical to a stock nginx 404.
+          </p>
+        </div>
+        <div>
+          <h3>No lock-in by design</h3>
+          <p>
+            No SaaS, no per-request pricing, no control plane in someone else's cloud. If I disappear tomorrow,
+            your defense doesn't notice. That's the opposite of how this industry usually works, and it's the point.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sv-fit">
+      <h2>Who this is for — and who it isn't</h2>
+      <div class="sv-fit-grid">
+        <div class="sv-fit-yes">
+          <h3>Good fit</h3>
+          <ul>
+            <li>Content sites, docs, and blogs being strip-mined by AI training crawlers</li>
+            <li>Small SaaS and API services tired of paying compute for exploit probes</li>
+            <li>Agencies and small hosting providers protecting multiple client sites</li>
+            <li>Anyone whose Cloudflare bill quote made them laugh, then cry</li>
+          </ul>
+        </div>
+        <div class="sv-fit-no">
+          <h3>Not a fit</h3>
+          <ul>
+            <li>Enterprises with compliance mandates — you need a vendor with certifications, not a specialist</li>
+            <li>Sites that want crawler traffic — some businesses benefit from being in training data</li>
+            <li>Kubernetes-native platforms — proxea is deliberately a single binary, not a constellation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sv-final">
+      <h2>The audit costs you nothing.<br />The crawlers cost you every month.</h2>
+      <a class="sv-btn-primary sv-btn-big" href="mailto:hello@proxea.dev?subject=Crawler%20cost%20audit">hello@proxea.dev →</a>
+    </section>
+
+    <LandingFooter />
+  </div>
+</Base>
+
+<style>
+  .lg-page {
+    background: var(--lg-bg);
+    color: var(--lg-ink);
+    font-family: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-left: clamp(20px, 4vw, 40px);
+    padding-right: clamp(20px, 4vw, 40px);
+  }
+
+  .sv-hero {
+    padding-top: clamp(56px, 9vw, 110px);
+    padding-bottom: 40px;
+    text-align: center;
+  }
+  .sv-kicker {
+    color: var(--lg-accent);
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin: 0 0 18px;
+    font-weight: 500;
+  }
+  .sv-h1 {
+    font-size: clamp(32px, 5.2vw, 58px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin: 0 0 22px;
+  }
+  .sv-sub {
+    color: var(--lg-body);
+    font-size: clamp(16px, 2vw, 18px);
+    line-height: 1.6;
+    max-width: 660px;
+    margin: 0 auto;
+  }
+
+  .sv-tiers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    padding-top: 30px;
+    padding-bottom: 20px;
+  }
+  .sv-tier {
+    background: var(--lg-surface);
+    border: 1px solid rgba(227, 226, 218, 0.09);
+    border-radius: 14px;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .sv-tier-main {
+    border-color: rgba(52, 211, 153, 0.4);
+    background: rgba(52, 211, 153, 0.04);
+  }
+  .sv-tier-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sv-tier h2 {
+    font-size: 21px;
+    font-weight: 500;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .sv-price {
+    color: var(--lg-accent);
+    font-weight: 500;
+    font-size: 19px;
+    white-space: nowrap;
+  }
+  .sv-price span {
+    color: var(--lg-muted);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .sv-tier-tag {
+    color: var(--lg-body);
+    font-size: 14.5px;
+    margin: 8px 0 14px;
+  }
+  .sv-tier ul {
+    margin: 0 0 20px;
+    padding-left: 18px;
+    flex: 1;
+  }
+  .sv-tier li {
+    color: var(--lg-body);
+    font-size: 14px;
+    line-height: 1.55;
+    margin-bottom: 8px;
+  }
+  .sv-tier-note {
+    color: var(--lg-muted);
+    font-size: 13px;
+    margin: 12px 0 0;
+  }
+  .sv-tier-note a { color: var(--lg-accent); }
+  .sv-btn-primary {
+    background: var(--lg-accent);
+    color: var(--lg-accent-ink);
+    font-weight: 500;
+    font-size: 14.5px;
+    padding: 11px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    text-align: center;
+    display: block;
+    transition: filter 0.15s;
+  }
+  .sv-btn-primary:hover { filter: brightness(1.1); }
+  .sv-btn-secondary {
+    border: 1px solid rgba(227, 226, 218, 0.2);
+    color: var(--lg-ink);
+    font-size: 14px;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    text-align: center;
+    display: block;
+    transition: border-color 0.15s;
+  }
+  .sv-btn-secondary:hover { border-color: rgba(227, 226, 218, 0.45); }
+
+  .sv-proof, .sv-fit {
+    padding-top: 64px;
+  }
+  .sv-proof h2, .sv-fit h2 {
+    font-size: clamp(24px, 3.4vw, 34px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin: 0 0 26px;
+    text-align: center;
+  }
+  .sv-proof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 26px;
+  }
+  .sv-proof-grid h3 {
+    font-size: 16.5px;
+    font-weight: 500;
+    margin: 0 0 8px;
+    color: var(--lg-accent);
+  }
+  .sv-proof-grid p {
+    color: var(--lg-body);
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .sv-fit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .sv-fit-yes, .sv-fit-no {
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .sv-fit-yes {
+    background: rgba(52, 211, 153, 0.05);
+    border: 1px solid rgba(52, 211, 153, 0.2);
+  }
+  .sv-fit-no {
+    background: var(--lg-surface);
+    border: 1px solid rgba(227, 226, 218, 0.09);
+  }
+  .sv-fit-yes h3 { color: var(--lg-accent); margin: 0 0 12px; font-size: 17px; font-weight: 500; }
+  .sv-fit-no h3 { color: var(--lg-muted); margin: 0 0 12px; font-size: 17px; font-weight: 500; }
+  .sv-fit ul { margin: 0; padding-left: 18px; }
+  .sv-fit li {
+    color: var(--lg-body);
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin-bottom: 9px;
+  }
+
+  .sv-final {
+    text-align: center;
+    padding-top: 76px;
+    padding-bottom: 30px;
+  }
+  .sv-final h2 {
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0 0 28px;
+  }
+  .sv-btn-big {
+    display: inline-block;
+    font-size: 17px;
+    padding: 14px 34px;
+  }
+</style>
