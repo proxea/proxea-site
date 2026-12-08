@@ -9,6 +9,8 @@ export const GET: APIRoute = ({ site }) => {
 
   const urls: { loc: string; lastmod?: string }[] = [
     { loc: '/' },
+    { loc: '/analyze' },
+    { loc: '/services' },
     { loc: '/docs' },
     ...getDocs().map((d) => ({ loc: `/docs/${d.slug}` })),
     { loc: '/blog' },
