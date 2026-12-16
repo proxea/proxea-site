@@ -1,0 +1,236 @@
+---
+import Base from '../layouts/Base.astro';
+import LandingNav from '../components/landing/LandingNav.astro';
+import LandingFooter from '../components/landing/LandingFooter.astro';
+
+// Numbers below come from a synthetic one-week log of a fictional site (bistro.example),
+// generated and analyzed with the same categories the real audit uses.
+const rows = [
+  {
+    "name": "Bytespider",
+    "req": "1,040",
+    "mb": "132.8",
+    "dyn": "322",
+    "robots": "no",
+    "verdict": "Ignores robots.txt",
+    "tone": "bad"
+  },
+  {
+    "name": "Scrapers posing as browsers",
+    "req": "950",
+    "mb": "14.0",
+    "dyn": "776",
+    "robots": "no",
+    "verdict": "Never reads it",
+    "tone": "bad"
+  },
+  {
+    "name": "Exploit scanners",
+    "req": "410",
+    "mb": "1.1",
+    "dyn": "123",
+    "robots": "no",
+    "verdict": "Hostile",
+    "tone": "bad"
+  },
+  {
+    "name": "Meta-ExternalAgent",
+    "req": "657",
+    "mb": "90.1",
+    "dyn": "0",
+    "robots": "yes",
+    "verdict": "Compliant: your call",
+    "tone": "mid"
+  },
+  {
+    "name": "ClaudeBot",
+    "req": "476",
+    "mb": "64.3",
+    "dyn": "0",
+    "robots": "yes",
+    "verdict": "Compliant: your call",
+    "tone": "mid"
+  },
+  {
+    "name": "GPTBot",
+    "req": "365",
+    "mb": "48.4",
+    "dyn": "0",
+    "robots": "yes",
+    "verdict": "Compliant: your call",
+    "tone": "mid"
+  },
+  {
+    "name": "AhrefsBot",
+    "req": "131",
+    "mb": "3.9",
+    "dyn": "0",
+    "robots": "yes",
+    "verdict": "Compliant: your call",
+    "tone": "mid"
+  },
+  {
+    "name": "SemrushBot",
+    "req": "111",
+    "mb": "3.3",
+    "dyn": "0",
+    "robots": "yes",
+    "verdict": "Compliant: your call",
+    "tone": "mid"
+  },
+  {
+    "name": "Googlebot",
+    "req": "161",
+    "mb": "4.8",
+    "dyn": "0",
+    "robots": "yes",
+    "verdict": "Keep",
+    "tone": "ok"
+  },
+  {
+    "name": "OAI-SearchBot",
+    "req": "91",
+    "mb": "2.6",
+    "dyn": "0",
+    "robots": "yes",
+    "verdict": "Keep (AI search)",
+    "tone": "ok"
+  },
+  {
+    "name": "Bingbot",
+    "req": "71",
+    "mb": "2.1",
+    "dyn": "0",
+    "robots": "yes",
+    "verdict": "Keep",
+    "tone": "ok"
+  },
+  {
+    "name": "Human visitors",
+    "req": "3,928",
+    "mb": "615.2",
+    "dyn": "0",
+    "robots": "no",
+    "verdict": "Your customers",
+    "tone": "ok"
+  }
+];
+---
+
+<Base
+  title="Sample crawler audit: what the free audit looks like — Proxea"
+  description="An example of the free 48-hour crawler audit: which bots hit the site, which ignore robots.txt, what reaches PHP, and what we would change."
+>
+  <div class="lg-page">
+    <LandingNav />
+
+    <section class="sa-wrap sa-hero">
+      <p class="sa-kicker">sample audit</p>
+      <h1 class="sa-h1">What the free audit looks like</h1>
+      <p class="sa-sub">One week of access logs in, a written report out within 48 hours. This is the format, end to end.</p>
+      <div class="sa-note">
+        <strong>Illustrative example.</strong> Built from a synthetic one-week log of a fictional restaurant website
+        (bistro.example) so the format can be shown without exposing anyone's data. Your audit uses your real logs and may
+        look very different, including a small number. If it's small, the report says so.
+      </div>
+    </section>
+
+    <section class="sa-wrap">
+      <div class="sa-stats">
+        <div class="sa-stat"><span class="sa-num">53%</span><span class="sa-lab">of requests came from machines, not people</span></div>
+        <div class="sa-stat"><span class="sa-num">37%</span><span class="sa-lab">of bandwidth served to machines</span></div>
+        <div class="sa-stat"><span class="sa-num">1,221</span><span class="sa-lab">uncacheable requests that ran PHP. Every one of them came from a bot</span></div>
+      </div>
+    </section>
+
+    <section class="sa-wrap">
+      <h2 class="sa-h2">Who visited</h2>
+      <div class="sa-table-box">
+        <table class="sa-table">
+          <thead>
+            <tr><th>Visitor</th><th>Requests</th><th>MB served</th><th>Hit PHP (uncached)</th><th>Read robots.txt</th><th>Verdict</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <td>{r.name}</td><td>{r.req}</td><td>{r.mb}</td><td>{r.dyn}</td><td>{r.robots}</td>
+                <td><span class={`sa-tag sa-${r.tone}`}>{r.verdict}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sa-wrap">
+      <h2 class="sa-h2">Findings</h2>
+      <ol class="sa-findings">
+        <li><strong>Bytespider never read robots.txt</strong> and requested the site's internal search, which robots.txt disallows, 322 times. Each of those searches skips the page cache and runs a database query.</li>
+        <li><strong>950 requests came from "Chrome" that never loaded a single image or stylesheet.</strong> Real browsers do. These clients walked author archives, feeds, the REST API and random search terms: 776 uncacheable requests, the most expensive traffic on the server.</li>
+        <li><strong>410 exploit probes from 410 different IPs</strong> looked for <code>.env</code>, cloud credentials, config backups and a known PHPUnit flaw. Most got a 404, but the <code>wp-login.php</code> and <code>xmlrpc.php</code> attempts reach PHP every time.</li>
+        <li><strong>GPTBot, ClaudeBot and Meta's crawler read robots.txt and stayed inside it.</strong> They are a real share of bandwidth, mostly images, but whether to allow them is a business decision: blocking AI search bots can remove a site from AI answers. The audit lists them separately so you can decide.</li>
+      </ol>
+    </section>
+
+    <section class="sa-wrap">
+      <h2 class="sa-h2">What we would change</h2>
+      <div class="sa-grid">
+        <div class="sa-card"><h3>Keep</h3><p>Human visitors, Googlebot, Bingbot and AI search bots such as OAI-SearchBot. Nothing changes for them.</p></div>
+        <div class="sa-card"><h3>Trap</h3><p>A path disallowed in robots.txt that only disobedient crawlers ever visit. Anything that walks into it is scored, slowed and then banned, with no false positives from compliant bots.</p></div>
+        <div class="sa-card"><h3>Score</h3><p>Clients that claim to be a browser but never behave like one (no assets, enumeration of archives and search) are rate-limited and then banned at layer 4, before PHP runs.</p></div>
+        <div class="sa-card"><h3>Close</h3><p>Exploit probes get the same 404 a stock nginx returns, and repeat sources are dropped at the firewall. Training crawlers: allowed, throttled or blocked, your choice.</p></div>
+      </div>
+    </section>
+
+    <section class="sa-wrap sa-final">
+      <h2>Want this report for your own site?</h2>
+      <p>Send one week of access logs. Report within 48 hours, free, no strings.</p>
+      <div class="sa-cta">
+        <a class="sa-btn" href="mailto:hello@proxea.dev?subject=Crawler%20cost%20audit">Request my audit →</a>
+        <a class="sa-btn-ghost" href="/analyze">Or run the instant analyzer</a>
+      </div>
+    </section>
+
+    <LandingFooter />
+  </div>
+</Base>
+
+<style>
+  .lg-page { background: var(--lg-bg); color: var(--lg-ink); font-family: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .sa-wrap { max-width: 1000px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px) 40px; }
+  .sa-hero { padding-top: clamp(56px, 9vw, 110px); text-align: center; }
+  .sa-kicker { color: var(--lg-accent); font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; margin: 0 0 18px; font-weight: 500; }
+  .sa-h1 { font-size: clamp(32px, 5.2vw, 56px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.08; margin: 0 0 18px; }
+  .sa-sub { color: var(--lg-body); font-size: 18px; line-height: 1.6; margin: 0 auto 26px; max-width: 620px; }
+  .sa-note { text-align: left; background: rgba(217, 164, 65, 0.08); border: 1px solid rgba(217, 164, 65, 0.35); border-radius: 12px; padding: 16px 18px; color: var(--lg-body); font-size: 15px; line-height: 1.55; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+  .sa-note strong { color: var(--lg-amber); }
+  .sa-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .sa-stat { background: var(--lg-surface); border: 1px solid rgba(227, 226, 218, 0.09); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+  .sa-num { font-size: 44px; font-weight: 500; letter-spacing: -0.03em; color: var(--lg-accent); }
+  .sa-lab { color: var(--lg-body); font-size: 15px; line-height: 1.5; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+  .sa-h2 { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; margin: 10px 0 18px; }
+  .sa-table-box { overflow-x: auto; border: 1px solid rgba(227, 226, 218, 0.09); border-radius: 14px; }
+  .sa-table { width: 100%; border-collapse: collapse; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 14px; min-width: 720px; }
+  .sa-table th { text-align: left; color: var(--lg-muted); font-weight: 500; padding: 12px 14px; border-bottom: 1px solid rgba(227, 226, 218, 0.09); white-space: nowrap; }
+  .sa-table td { padding: 11px 14px; border-bottom: 1px solid rgba(227, 226, 218, 0.05); color: var(--lg-body); white-space: nowrap; }
+  .sa-table td:first-child { color: var(--lg-ink); }
+  .sa-tag { font-size: 12.5px; padding: 3px 9px; border-radius: 999px; }
+  .sa-bad { background: rgba(224, 108, 91, 0.14); color: #f0a497; }
+  .sa-mid { background: rgba(217, 164, 65, 0.14); color: #e8c37a; }
+  .sa-ok { background: rgba(52, 211, 153, 0.12); color: var(--lg-accent); }
+  .sa-findings { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 14px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: var(--lg-body); font-size: 16px; line-height: 1.6; }
+  .sa-findings strong { color: var(--lg-ink); font-weight: 600; }
+  .sa-findings code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; color: var(--lg-accent); }
+  .sa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .sa-card { background: var(--lg-surface); border: 1px solid rgba(227, 226, 218, 0.09); border-radius: 14px; padding: 20px; }
+  .sa-card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 500; color: var(--lg-accent); }
+  .sa-card p { margin: 0; color: var(--lg-body); font-size: 15px; line-height: 1.55; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+  .sa-final { text-align: center; padding-top: 30px; padding-bottom: 80px; }
+  .sa-final h2 { font-size: clamp(26px, 4vw, 38px); font-weight: 500; letter-spacing: -0.02em; margin: 0 0 10px; }
+  .sa-final p { color: var(--lg-body); margin: 0 0 24px; font-size: 17px; }
+  .sa-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .sa-btn { background: var(--lg-accent); color: var(--lg-accent-ink); padding: 13px 22px; border-radius: 10px; text-decoration: none; font-weight: 500; }
+  .sa-btn:hover { filter: brightness(1.1); }
+  .sa-btn-ghost { border: 1px solid rgba(227, 226, 218, 0.25); color: var(--lg-ink); padding: 13px 22px; border-radius: 10px; text-decoration: none; }
+  .sa-btn-ghost:hover { border-color: rgba(227, 226, 218, 0.45); }
+</style>
