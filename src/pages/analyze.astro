@@ -24,6 +24,7 @@ import CrawlerCostAnalyzer from '../components/CrawlerCostAnalyzer';
         </svg>
         100% client-side. Your logs are parsed in this browser tab and never transmitted, stored, or seen by anyone.
       </div>
+      <p class="an-alt">Rather have a human look? <a href="/services">Free written audit in 48 hours →</a></p>
     </section>
     <section class="an-body">
       <CrawlerCostAnalyzer client:load />
@@ -33,6 +34,14 @@ import CrawlerCostAnalyzer from '../components/CrawlerCostAnalyzer';
 </Base>
 
 <style is:global>
+  .an-alt {
+    margin: 18px 0 0;
+    font-size: 15px;
+    color: var(--lg-muted);
+  }
+  .an-alt a { color: var(--lg-accent); text-decoration: none; }
+  .an-alt a:hover { text-decoration: underline; }
+
   .lg-page {
     background: var(--lg-bg);
     color: var(--lg-ink);
