@@ -1,0 +1,312 @@
+---
+import Base from '../layouts/Base.astro';
+import LandingNav from '../components/landing/LandingNav.astro';
+import LandingFooter from '../components/landing/LandingFooter.astro';
+---
+
+<Base
+  title="WordPress security: malware cleanup, hardening and monthly care — Proxea"
+  description="Hacked WordPress cleaned and closed, sites hardened, and monthly security care for agencies and site owners. Done by a malware analyst, with a written report every time."
+>
+  <div class="lg-page">
+    <LandingNav />
+
+    <section class="sv-hero">
+      <p class="sv-kicker">wordpress security</p>
+      <h1 class="sv-h1">Hacked, slow or just exposed?<br />I fix it and tell you exactly what I did.</h1>
+      <p class="sv-sub">
+        Malware cleanup, hardening and monthly security care for WordPress, done by someone with a
+        malware-analysis background. Not just a plugin scan: I find how they got in and close it, so it doesn't come back.
+      </p>
+    </section>
+
+    <section class="sv-tiers">
+      <div class="sv-tier">
+        <div class="sv-tier-head">
+          <h2>Cleanup</h2>
+          <div class="sv-price">$150 <span>per site</span></div>
+        </div>
+        <p class="sv-tier-tag">For a site that's already hacked.</p>
+        <ul>
+          <li>Malware, backdoors, rogue admin users and injected spam removed</li>
+          <li>The entry point found and closed: vulnerable plugin, leaked password, writable files</li>
+          <li>Credentials rotated and a review requested if Google or a host flagged the site</li>
+          <li>Written report: what was infected, how they got in, what changed</li>
+        </ul>
+        <a class="sv-btn-primary" href="mailto:hello@proxea.dev?subject=Hacked%20WordPress%20cleanup">My site is hacked →</a>
+      </div>
+
+      <div class="sv-tier sv-tier-main">
+        <div class="sv-tier-head">
+          <h2>Hardening</h2>
+          <div class="sv-price">$100 <span>per site</span></div>
+        </div>
+        <p class="sv-tier-tag">Close the doors before someone walks in.</p>
+        <ul>
+          <li>Plugins, themes and core reviewed for known vulnerabilities and abandoned code</li>
+          <li>Login protection, XML-RPC and REST exposure, file permissions, admin accounts</li>
+          <li>Backups checked: they exist, they're off-server, and they actually restore</li>
+          <li>Bot and probe traffic reviewed from your access logs</li>
+          <li>A short report with everything fixed and anything left for you to decide</li>
+        </ul>
+        <a class="sv-btn-primary" href="mailto:hello@proxea.dev?subject=WordPress%20hardening">Harden my site →</a>
+      </div>
+
+      <div class="sv-tier">
+        <div class="sv-tier-head">
+          <h2>Monthly care</h2>
+          <div class="sv-price">$50<span>/mo per site</span></div>
+        </div>
+        <p class="sv-tier-tag">Someone watching, every month.</p>
+        <ul>
+          <li>Updates applied safely, with a backup before each round</li>
+          <li>Malware and integrity checks, uptime monitoring</li>
+          <li>Monthly report you can forward to your client</li>
+          <li>Cancel anytime</li>
+        </ul>
+        <a class="sv-btn-secondary" href="mailto:hello@proxea.dev?subject=WordPress%20monthly%20care">Ask about monthly care</a>
+        <p class="sv-tier-note">Agencies with several sites: write and we'll work out a plan for all of them.</p>
+      </div>
+    </section>
+
+    <section class="sv-proof">
+      <h2>Why me</h2>
+      <div class="sv-proof-grid">
+        <div>
+          <h3>Malware is my background</h3>
+          <p>
+            I've worked as a malware analyst and security-tool developer. Cleaning a site means understanding the
+            infection, not deleting whatever a scanner flags and hoping.
+          </p>
+        </div>
+        <div>
+          <h3>Public, verifiable work</h3>
+          <p>
+            I build <a href="https://github.com/proxea/proxea">proxea</a>, an open-source defensive edge for web servers.
+            You can read the code before you trust me with your site.
+          </p>
+        </div>
+        <div>
+          <h3>Everything written down</h3>
+          <p>
+            Every job ends with a report in plain language: what was wrong, what I changed, what's still up to you.
+            No mystery work, no lock-in.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sv-final">
+      <h2>Tell me what's happening with your site.<br />I'll reply within a day.</h2>
+      <a class="sv-btn-primary sv-btn-big" href="mailto:hello@proxea.dev?subject=WordPress%20security">hello@proxea.dev →</a>
+    </section>
+
+    <LandingFooter />
+  </div>
+</Base>
+
+<style>
+  .lg-page {
+    background: var(--lg-bg);
+    color: var(--lg-ink);
+    font-family: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-left: clamp(20px, 4vw, 40px);
+    padding-right: clamp(20px, 4vw, 40px);
+  }
+
+  .sv-hero {
+    padding-top: clamp(56px, 9vw, 110px);
+    padding-bottom: 40px;
+    text-align: center;
+  }
+  .sv-kicker {
+    color: var(--lg-accent);
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin: 0 0 18px;
+    font-weight: 500;
+  }
+  .sv-h1 {
+    font-size: clamp(32px, 5.2vw, 58px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin: 0 0 22px;
+  }
+  .sv-sub {
+    color: var(--lg-body);
+    font-size: clamp(16px, 2vw, 18px);
+    line-height: 1.6;
+    max-width: 660px;
+    margin: 0 auto;
+  }
+
+  .sv-tiers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    padding-top: 30px;
+    padding-bottom: 20px;
+  }
+  .sv-tier {
+    background: var(--lg-surface);
+    border: 1px solid rgba(227, 226, 218, 0.09);
+    border-radius: 14px;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .sv-tier-main {
+    border-color: rgba(52, 211, 153, 0.4);
+    background: rgba(52, 211, 153, 0.04);
+  }
+  .sv-tier-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sv-tier h2 {
+    font-size: 21px;
+    font-weight: 500;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .sv-price {
+    color: var(--lg-accent);
+    font-weight: 500;
+    font-size: 19px;
+    white-space: nowrap;
+  }
+  .sv-price span {
+    color: var(--lg-muted);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .sv-tier-tag {
+    color: var(--lg-body);
+    font-size: 14.5px;
+    margin: 8px 0 14px;
+  }
+  .sv-tier ul {
+    margin: 0 0 20px;
+    padding-left: 18px;
+    flex: 1;
+  }
+  .sv-tier li {
+    color: var(--lg-body);
+    font-size: 14px;
+    line-height: 1.55;
+    margin-bottom: 8px;
+  }
+  .sv-tier-note {
+    color: var(--lg-muted);
+    font-size: 13px;
+    margin: 12px 0 0;
+  }
+  .sv-tier-note a { color: var(--lg-accent); }
+  .sv-btn-primary {
+    background: var(--lg-accent);
+    color: var(--lg-accent-ink);
+    font-weight: 500;
+    font-size: 14.5px;
+    padding: 11px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    text-align: center;
+    display: block;
+    transition: filter 0.15s;
+  }
+  .sv-btn-primary:hover { filter: brightness(1.1); }
+  .sv-btn-secondary {
+    border: 1px solid rgba(227, 226, 218, 0.2);
+    color: var(--lg-ink);
+    font-size: 14px;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    text-align: center;
+    display: block;
+    transition: border-color 0.15s;
+  }
+  .sv-btn-secondary:hover { border-color: rgba(227, 226, 218, 0.45); }
+
+  .sv-proof, .sv-fit {
+    padding-top: 64px;
+  }
+  .sv-proof h2, .sv-fit h2 {
+    font-size: clamp(24px, 3.4vw, 34px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin: 0 0 26px;
+    text-align: center;
+  }
+  .sv-proof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 26px;
+  }
+  .sv-proof-grid h3 {
+    font-size: 16.5px;
+    font-weight: 500;
+    margin: 0 0 8px;
+    color: var(--lg-accent);
+  }
+  .sv-proof-grid p {
+    color: var(--lg-body);
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .sv-fit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .sv-fit-yes, .sv-fit-no {
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .sv-fit-yes {
+    background: rgba(52, 211, 153, 0.05);
+    border: 1px solid rgba(52, 211, 153, 0.2);
+  }
+  .sv-fit-no {
+    background: var(--lg-surface);
+    border: 1px solid rgba(227, 226, 218, 0.09);
+  }
+  .sv-fit-yes h3 { color: var(--lg-accent); margin: 0 0 12px; font-size: 17px; font-weight: 500; }
+  .sv-fit-no h3 { color: var(--lg-muted); margin: 0 0 12px; font-size: 17px; font-weight: 500; }
+  .sv-fit ul { margin: 0; padding-left: 18px; }
+  .sv-fit li {
+    color: var(--lg-body);
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin-bottom: 9px;
+  }
+
+  .sv-final {
+    text-align: center;
+    padding-top: 76px;
+    padding-bottom: 30px;
+  }
+  .sv-final h2 {
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0 0 28px;
+  }
+  .sv-btn-big {
+    display: inline-block;
+    font-size: 17px;
+    padding: 14px 34px;
+  }
+</style>

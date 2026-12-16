@@ -11,6 +11,7 @@ export const GET: APIRoute = ({ site }) => {
     { loc: '/' },
     { loc: '/analyze' },
     { loc: '/services' },
+    { loc: '/wordpress-security' },
     { loc: '/sample-audit' },
     { loc: '/docs' },
     ...getDocs().map((d) => ({ loc: `/docs/${d.slug}` })),
